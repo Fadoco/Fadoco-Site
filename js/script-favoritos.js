@@ -42,6 +42,8 @@ window.showNotification = (message) => {
     if (!toast) {
         toast = document.createElement('div');
         toast.className = 'toast-notification';
+        toast.setAttribute('role', 'status');
+        toast.setAttribute('aria-live', 'polite');
         document.body.appendChild(toast);
     }
 
@@ -129,14 +131,15 @@ window.renderFavorites = () => {
 
             fav.tags.forEach(tag => {
                 if (typeof tag === 'string' && tag.length > 0) {
-                    const tagSpan = document.createElement('span');
-                    tagSpan.className = 'tag';
-                    tagSpan.textContent = tag;
-                    tagSpan.onclick = (e) => {
-                        e.stopPropagation();
+                    const tagButton = document.createElement('button');
+                    tagButton.type = 'button';
+                    tagButton.className = 'tag';
+                    tagButton.textContent = tag;
+                    tagButton.addEventListener('click', (event) => {
+                        event.stopPropagation();
                         filterByTag(tag);
-                    };
-                    tagsList.appendChild(tagSpan);
+                    });
+                    tagsList.appendChild(tagButton);
                 }
             });
 
@@ -158,10 +161,11 @@ window.renderFavorites = () => {
         }
 
         // Botão de remover
-        const removeBtn = document.createElement('span');
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
         removeBtn.className = 'remove-fav-btn';
         removeBtn.textContent = '×';
-        removeBtn.title = 'Remover dos favoritos';
+        removeBtn.setAttribute('aria-label', `Remover ${fav.title} dos favoritos`);
         removeBtn.onclick = (e) => {
             e.stopPropagation();
             toggleFavorite(e, null, fav.title);
@@ -175,12 +179,17 @@ window.renderFavorites = () => {
     document.querySelectorAll('.gostos-card').forEach(card => {
         const title = card.querySelector('h3')?.innerText;
         const star = card.querySelector('.fav-toggle');
-        if (star && favorites.some(f => f.title === title)) {
+        const isFavorite = favorites.some(f => f.title === title);
+        if (star && isFavorite) {
             star.classList.add('active');
             card.classList.add('is-favorite');
         } else if (star) {
             star.classList.remove('active');
             card.classList.remove('is-favorite');
+        }
+        if (star) {
+            star.setAttribute('aria-pressed', String(isFavorite));
+            star.setAttribute('aria-label', `${isFavorite ? 'Remover dos' : 'Adicionar aos'} favoritos: ${title}`);
         }
     });
 
@@ -205,7 +214,11 @@ window.toggleFavorite = (e, btn, directTitle = null) => {
     if (favorites.some(f => f.title === title)) {
         favorites = favorites.filter(f => f.title !== title);
         showNotification(`Removido: ${title}`);
-        if (btn) btn.classList.remove('active');
+        if (btn) {
+            btn.classList.remove('active');
+            btn.setAttribute('aria-pressed', 'false');
+            btn.setAttribute('aria-label', `Adicionar aos favoritos: ${title}`);
+        }
         if (card) card.classList.remove('is-favorite');
     } else {
         if (!card) return; // Segurança: só adiciona se houver contexto do card
@@ -221,7 +234,11 @@ window.toggleFavorite = (e, btn, directTitle = null) => {
 
         favorites.push(favData);
         showNotification(`Adicionado aos Tesouros: ${title}`);
-        if (btn) btn.classList.add('active');
+        if (btn) {
+            btn.classList.add('active');
+            btn.setAttribute('aria-pressed', 'true');
+            btn.setAttribute('aria-label', `Remover dos favoritos: ${title}`);
+        }
         if (card) card.classList.add('is-favorite');
     }
 

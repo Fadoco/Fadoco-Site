@@ -1,0 +1,15 @@
+header,
+main,
+footer,
+.reveal-section {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.reveal-section {
+    transform: none !important;
+}
+
+.hyperspace-overlay {
+    display: none !important;
+}

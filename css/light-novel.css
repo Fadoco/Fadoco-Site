@@ -12,11 +12,45 @@
 }
 
 /* --- 1. GLOBAL & RESET --- */
+:focus-visible {
+    outline: 3px solid var(--primary-neon);
+    outline-offset: 3px;
+}
+
+.skip-to-content {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    z-index: 9999;
+    padding: 8px 16px;
+    border-radius: 0 0 4px 0;
+    background: var(--primary-neon);
+    color: #000;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.skip-to-content:focus {
+    top: 0;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     font-family: 'Roboto', sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+        scroll-behavior: auto !important;
+    }
 }
 
 html, body {
@@ -624,12 +658,16 @@ body.site-loaded :is(header, main, footer, .background, #back-to-top, .progress-
     position: absolute;
     top: 30px;
     right: 25px;
+    padding: 0;
+    border: 0;
+    background: transparent;
     font-size: 2.5rem;
     color: #fff;
     cursor: pointer;
     transition: 0.3s;
     text-shadow: 0 0 15px var(--primary-neon);
     z-index: 2001;
+    line-height: 1;
 }
 .btn-fechar:hover { color: white; text-shadow: 0 0 20px white; transform: rotate(90deg); }
 

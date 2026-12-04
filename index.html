@@ -27,6 +27,7 @@
     <link rel="dns-prefetch" href="https://www.instagram.com">
     
     <link rel="stylesheet" href="css/style.css">
+    <noscript><link rel="stylesheet" href="css/no-js.css"></noscript>
     
     <!-- Performance: Optimize image loading strategy -->
     <script>
@@ -80,7 +81,7 @@
     <header role="banner">
         <div class="centro">
             <span class="titulo">Star Hub</span>
-            <nav class="nav-principal">
+            <nav class="nav-principal" aria-label="Navegação principal">
                 <ul>
                     <li><a href="index.html" data-tooltip="Início">Hub</a></li>
                     <li><a href="lore.html" data-tooltip="Minha História">Lore</a></li>
@@ -94,14 +95,14 @@
         </div>
     </header>
 
-    <div id="side-menu" class="side-menu">
-        <span class="btn-fechar" id="btn-fechar" data-tooltip="Fechar Menu" role="button" aria-label="Fechar Menu Lateral" tabindex="0">&times;</span>
+    <nav id="side-menu" class="side-menu" aria-label="Navegação complementar">
+    <button type="button" class="btn-fechar" id="btn-fechar" data-tooltip="Fechar Menu" aria-label="Fechar Menu Lateral">&times;</button>
         <ul class="nav-secundaria">
             <li><a href="artes.html" data-tooltip="Galeria de Obras">Artes</a></li>
             <li><a href="gostos.html" data-tooltip="Meus Tesouros">Gostos</a></li>
             <li><a href="light novel/personagem.html" data-tooltip="História do Personagem">Light Novel</a></li>
         </ul>
-    </div>
+    </nav>
 
     <main id="main-content" role="main">
         <section class="home home-hero reveal-section" id="hero">
@@ -205,7 +206,7 @@
 
     <!-- Containers para o funcionamento do Lightbox e Favoritos -->
     <div id="overlay" class="overlay">
-        <span class="close-overlay" onclick="fecharAmpliacao()" data-tooltip="Fechar Visualização" role="button" aria-label="Fechar ampliação" tabindex="0">&times;</span>
+        <button type="button" class="close-overlay" onclick="fecharAmpliacao()" data-tooltip="Fechar Visualização" aria-label="Fechar ampliação">&times;</button>
         <div id="conteudo-expandido"></div>
     </div>
 
@@ -218,5 +219,6 @@
     <script src="js/script-favoritos.js" defer></script>
     <script src="js/script-transição.js" defer></script>
     <script src="js/script.js" defer></script>
+    <script src="js/app-updater.js" defer></script>
 </body>
 </html>

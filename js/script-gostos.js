@@ -101,6 +101,7 @@ window.filterByTag = async (tag) => {
             if (grid && !grid.classList.contains('active')) {
                 await carregarCategoriaJSON(cat);
                 grid.classList.add('active');
+                document.getElementById(`toggle-${cat}`)?.setAttribute('aria-expanded', 'true');
             }
         }
         
@@ -182,11 +183,21 @@ window.carregarPlaylistYouTube = async function(pageToken = '') {
                 <h3>${titulo}</h3>
                 <p>${(snippet.description || "").substring(0, 160)}...</p>
                 <div class="tags-list">
-                    <span class="tag" onclick="event.stopPropagation(); filterByTag('YouTube')">YouTube</span>
-                    <span class="tag" onclick="event.stopPropagation(); filterByTag('Música')">Música</span>
+                    <button type="button" class="tag" data-tag="YouTube">YouTube</button>
+                    <button type="button" class="tag" data-tag="Música">Música</button>
                 </div>
-                <span class="fav-toggle ${isFavorited ? 'active' : ''}" onclick="toggleFavorite(event, this)" data-tooltip="Favoritar">★</span>
+                <button type="button" class="fav-toggle ${isFavorited ? 'active' : ''}" data-tooltip="Favoritar">★</button>
             `;
+            card.querySelectorAll('.tag').forEach((tag) => {
+                tag.addEventListener('click', (event) => {
+                    event.stopPropagation();
+                    filterByTag(tag.dataset.tag);
+                });
+            });
+            const favToggle = card.querySelector('.fav-toggle');
+            favToggle.setAttribute('aria-pressed', String(isFavorited));
+            favToggle.setAttribute('aria-label', `${isFavorited ? 'Remover dos' : 'Adicionar aos'} favoritos: ${titulo}`);
+            favToggle.addEventListener('click', (event) => toggleFavorite(event, favToggle));
             musicasGrid.appendChild(card);
 
             // Ativa o efeito de reveal para o novo card do YouTube
@@ -380,11 +391,15 @@ function renderizarCategoria(lista, gridId) {
         const tagsList = document.createElement('div');
         tagsList.className = 'tags-list';
         validTags.forEach(t => {
-            const tagSpan = document.createElement('span');
-            tagSpan.className = 'tag';
-            tagSpan.textContent = t;
-            tagSpan.onclick = (e) => { e.stopPropagation(); filterByTag(t); };
-            tagsList.appendChild(tagSpan);
+            const tagButton = document.createElement('button');
+            tagButton.type = 'button';
+            tagButton.className = 'tag';
+            tagButton.textContent = t;
+            tagButton.addEventListener('click', (event) => {
+                event.stopPropagation();
+                filterByTag(t);
+            });
+            tagsList.appendChild(tagButton);
         });
         card.appendChild(tagsList);
         
@@ -408,10 +423,12 @@ function renderizarCategoria(lista, gridId) {
         }
         
         // Toggle favorito
-        const favToggle = document.createElement('span');
+        const favToggle = document.createElement('button');
+        favToggle.type = 'button';
         favToggle.className = `fav-toggle ${isFavorited ? 'active' : ''}`;
         favToggle.textContent = '★';
-        favToggle.setAttribute('data-tooltip', 'Salvar nos Tesouros');
+        favToggle.setAttribute('aria-pressed', String(isFavorited));
+        favToggle.setAttribute('aria-label', `${isFavorited ? 'Remover dos' : 'Adicionar aos'} favoritos: ${titulo}`);
         favToggle.onclick = (e) => toggleFavorite(e, favToggle);
         card.appendChild(favToggle);
         
@@ -438,10 +455,11 @@ function atualizarInterfaceTags() {
 
     const fragment = document.createDocumentFragment();
     Array.from(allUniqueTags).sort().forEach(tag => {
-        const tagEl = document.createElement('span');
+        const tagEl = document.createElement('button');
+        tagEl.type = 'button';
         tagEl.className = 'tag-cloud-item';
         tagEl.innerText = tag;
-        tagEl.onclick = () => filterByTag(tag);
+        tagEl.addEventListener('click', () => filterByTag(tag));
         fragment.appendChild(tagEl);
     });
     
@@ -465,6 +483,7 @@ const inicializarEventosGostos = () => {
             if (!grid) return;
 
             const isOpening = !grid.classList.contains('active');
+            bar.setAttribute('aria-expanded', String(isOpening));
             
             if (isOpening) {
                 grid.classList.add('active');
@@ -539,6 +558,7 @@ const inicializarEventosGostos = () => {
         btnTags.addEventListener('click', () => {
             tagCloud.classList.toggle('active');
             btnTags.classList.toggle('active');
+            btnTags.setAttribute('aria-expanded', String(tagCloud.classList.contains('active')));
         });
     }
 
@@ -571,7 +591,10 @@ const inicializarEventosGostos = () => {
             if (term !== '') {
                 // Se há um termo de busca, mostra apenas se tiver resultados
                 container.style.display = hasVisible ? 'block' : 'none';
-                if (hasVisible && grid) grid.classList.add('active');
+                if (hasVisible && grid) {
+                    grid.classList.add('active');
+                    container.querySelector('.toggle-bar')?.setAttribute('aria-expanded', 'true');
+                }
             } else {
                 // Se não há termo, mostra o container normalmente
                 container.style.display = 'block';
@@ -586,6 +609,8 @@ const inicializarEventosGostos = () => {
                 emptyMsg = document.createElement('p');
                 emptyMsg.id = 'search-empty-msg';
                 emptyMsg.className = 'search-empty-msg';
+                emptyMsg.setAttribute('role', 'status');
+                emptyMsg.setAttribute('aria-live', 'polite');
                 emptyMsg.innerText = 'Nenhum tesouro encontrado nestas coordenadas.';
                 document.querySelector('.gostos-secao').appendChild(emptyMsg);
             }
@@ -610,6 +635,7 @@ const inicializarEventosGostos = () => {
         if (toggleJogos) {
             const seta = toggleJogos.querySelector('.seta');
             if (seta) seta.style.transform = 'rotate(180deg)';
+            toggleJogos.setAttribute('aria-expanded', 'true');
         }
     }, 500);
 };

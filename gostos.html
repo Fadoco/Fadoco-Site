@@ -18,6 +18,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/gostos.css">
+    <noscript><link rel="stylesheet" href="css/no-js.css"></noscript>
 </head>
 <body>
     <!-- Overlay de Transição Direto no HTML para evitar flash do site -->
@@ -45,7 +46,7 @@
     <header>
         <div class="centro">
             <span class="titulo">Star Hub</span>
-            <nav class="nav-principal">
+            <nav class="nav-principal" aria-label="Navegação principal">
                 <ul class="nav-list">
                     <li><a href="index.html" data-tooltip="Início">Hub</a></li>
                     <li><a href="lore.html" data-tooltip="Minha História">Lore</a></li>
@@ -59,14 +60,14 @@
         </div>
     </header>
 
-    <div id="side-menu" class="side-menu">
-        <span class="btn-fechar" id="btn-fechar" data-tooltip="Fechar Menu" role="button" aria-label="Fechar Menu Lateral" tabindex="0">&times;</span>
+    <nav id="side-menu" class="side-menu" aria-label="Navegação complementar">
+        <button type="button" class="btn-fechar" id="btn-fechar" data-tooltip="Fechar Menu" aria-label="Fechar Menu Lateral">&times;</button>
         <ul class="nav-secundaria">
             <li><a href="artes.html" data-tooltip="Galeria de Obras">Artes</a></li>
             <li><a href="gostos.html" data-tooltip="Meus Tesouros">Gostos</a></li>
             <li><a href="light novel/personagem.html" data-tooltip="História do Personagem">Light Novel</a></li>
         </ul>
-    </div>
+    </nav>
 
     <a href="#main-content" class="skip-to-content">Pular para conteúdo principal</a>
     
@@ -86,7 +87,7 @@
 
         <!-- Overlay de Favoritos -->
         <div id="favorites-overlay" class="fav-overlay">
-            <span class="close-overlay" onclick="fecharFavoritos()" data-tooltip="Fechar Baú" role="button" aria-label="Fechar favoritos" tabindex="0">&times;</span>
+            <button type="button" class="close-overlay" onclick="fecharFavoritos()" data-tooltip="Fechar Baú" aria-label="Fechar favoritos">&times;</button>
             <h1 class="titulo favoritos-titulo">Tesouros Estelares</h1>
             <div id="favorites-grid" class="fav-content">
                 <!-- Favoritos serão injetados aqui via JS -->
@@ -97,20 +98,22 @@
         <div id="tag-cloud" class="tag-cloud"></div>
 
         <div class="search-container">
-            <input type="text" id="search-input" placeholder="Pesquisar nos meus gostos (ex: Minecraft, RPG, Anime...)">
+            <label class="visually-hidden" for="search-input">Pesquisar nos meus gostos</label>
+            <input type="search" id="search-input" placeholder="Pesquisar nos meus gostos (ex: Minecraft, RPG, Anime...)">
         </div>
+        <noscript><p class="search-empty-msg">Ative o JavaScript para carregar, pesquisar e filtrar os gostos.</p></noscript>
 
         <div class="random-container">
             <button id="btn-random" class="btn-action" data-tooltip="Sorte Estelar">🎲 Exploração Aleatória</button>
-            <button id="btn-tags-toggle" class="btn-action btn-tags-toggle">🏷️ Ver Tags</button>
+            <button id="btn-tags-toggle" class="btn-action btn-tags-toggle" aria-expanded="false" aria-controls="tag-cloud">🏷️ Ver Tags</button>
         </div>
 
         <!-- SEÇÃO: JOGOS -->
         <div class="toggle-container">
-            <div class="toggle-bar" id="toggle-jogos">
+            <button type="button" class="toggle-bar" id="toggle-jogos" aria-expanded="false" aria-controls="jogos-grid">
                 <span>Jogos que eu recomendo</span>
                 <span class="seta" data-tooltip="Expandir Categoria">▼</span>
-            </div>
+            </button>
             
             <div class="gostos-grid" id="jogos-grid">
             </div>
@@ -118,10 +121,10 @@
 
         <!-- SEÇÃO: ANIMES -->
         <div class="toggle-container">
-            <div class="toggle-bar" id="toggle-animes">
+            <button type="button" class="toggle-bar" id="toggle-animes" aria-expanded="false" aria-controls="animes-grid">
                 <span>Animes que eu recomendo</span>
                 <span class="seta" data-tooltip="Expandir Categoria">▼</span>
-            </div>
+            </button>
             
             <div class="gostos-grid" id="animes-grid">
                 
@@ -131,10 +134,10 @@
 
         <!-- SEÇÃO: MÚSICAS -->
         <div class="toggle-container">
-            <div class="toggle-bar" id="toggle-musicas">
+            <button type="button" class="toggle-bar" id="toggle-musicas" aria-expanded="false" aria-controls="musicas-grid">
                 <span>Músicas que eu recomendo</span>
                 <span class="seta" data-tooltip="Expandir Categoria">▼</span>
-            </div>
+            </button>
             <div class="playlist-link-container">
                 <a id="btn-playlist-musicas" class="btn-action playlist-link" href="https://www.youtube.com/playlist?list=PLKQ_ZTvlL-M-XEn1Biw7iMalaIGxl3IBg" target="_blank" rel="noopener noreferrer" aria-label="Abrir playlist de músicas no YouTube">▶ Abrir playlist no YouTube</a>
             </div>
@@ -145,30 +148,30 @@
 
         <!-- SEÇÃO: FILMES -->
         <div class="toggle-container">
-            <div class="toggle-bar" id="toggle-filmes">
+            <button type="button" class="toggle-bar" id="toggle-filmes" aria-expanded="false" aria-controls="filmes-grid">
                 <span>Filmes que eu recomendo</span>
                 <span class="seta" data-tooltip="Expandir Categoria">▼</span>
-            </div>
+            </button>
             <div class="gostos-grid" id="filmes-grid">
             </div>
         </div>
 
         <!-- SEÇÃO: SÉRIES -->
         <div class="toggle-container">
-            <div class="toggle-bar" id="toggle-series">
+            <button type="button" class="toggle-bar" id="toggle-series" aria-expanded="false" aria-controls="series-grid">
                 <span>Séries que eu recomendo</span>
                 <span class="seta" data-tooltip="Expandir Categoria">▼</span>
-            </div>
+            </button>
             <div class="gostos-grid" id="series-grid">
             </div>
         </div>
 
         <!-- SEÇÃO: DESENHOS -->
         <div class="toggle-container">
-            <div class="toggle-bar" id="toggle-desenhos">
+            <button type="button" class="toggle-bar" id="toggle-desenhos" aria-expanded="false" aria-controls="desenhos-grid">
                 <span>Desenhos que eu recomendo</span>
                 <span class="seta" data-tooltip="Expandir Categoria">▼</span>
-            </div>
+            </button>
             <div class="gostos-grid" id="desenhos-grid">
             </div>
         </div>
@@ -197,7 +200,7 @@
     </footer>
 
     <div id="overlay" class="overlay">
-        <span class="close-overlay" onclick="fecharAmpliacao()" role="button" aria-label="Fechar ampliação" tabindex="0">&times;</span>
+        <button type="button" class="close-overlay" onclick="fecharAmpliacao()" aria-label="Fechar ampliação">&times;</button>
         <div id="conteudo-expandido"></div>
     </div>
 
@@ -206,6 +209,7 @@
     <script src="js/script-favoritos.js" defer></script>
     <script src="js/script-transição.js" defer></script>
     <script src="js/script.js" defer></script>
+    <script src="js/app-updater.js" defer></script>
     <script src="js/script-gostos.js" defer></script>
 </body>
 </html>

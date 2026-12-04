@@ -1,0 +1,8 @@
+node_modules/
+www/
+android/.gradle/
+android/local.properties
+android/captures/
+android/release-signing.jks
+android/release-signing.properties
+apk/*.apk

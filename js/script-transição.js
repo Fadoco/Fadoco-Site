@@ -121,6 +121,8 @@ window.fecharFavoritos = function() {
 };
 document.addEventListener('DOMContentLoaded', () => {
     // --- 1. GESTÃO DA TELA DE LOADING ---
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const loadingDelay = prefersReducedMotion ? 0 : 1200;
     let transitionOverlay = document.getElementById('hyperspace');
     
     // Detecta se a página está na pasta 'capitulos'
@@ -158,12 +160,27 @@ document.addEventListener('DOMContentLoaded', () => {
     const vid = transitionOverlay.querySelector('video');
     if (vid) {
         vid.load();
-        vid.play().catch(e => console.warn("Autoplay bloqueado ou erro no vídeo:", e));
+        if (!prefersReducedMotion) {
+            vid.play().catch(e => console.warn("Autoplay bloqueado ou erro no vídeo:", e));
+        }
+    }
+
+    if (prefersReducedMotion) {
+        document.querySelectorAll('video[autoplay]').forEach((video) => {
+            video.pause();
+            video.removeAttribute('autoplay');
+        });
+
+        document.querySelectorAll('iframe[src*="autoplay=1"]').forEach((frame) => {
+            const source = new URL(frame.src);
+            source.searchParams.set('autoplay', '0');
+            frame.src = source.toString();
+        });
     }
 
     // --- CRIAR ESTRELAS NO LOADING ---
     const isMobile = window.innerWidth <= 768;
-    const starCount = isMobile ? 0 : 50; // Sem estrelas no mobile
+    const starCount = isMobile || prefersReducedMotion ? 0 : 50; // Sem estrelas no mobile
     const fragment = document.createDocumentFragment();
 
     for (let i = 0; i < starCount; i++) {
@@ -206,7 +223,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => {
         console.log('✅ Fechando loading após 1.2s (automático)');
         fecharLoading();
-    }, 1200);
+    }, loadingDelay);
 
     // --- 4. SISTEMA DE SCROLL REVEAL ---
     window.revealObserver = new IntersectionObserver((entries) => {
@@ -280,7 +297,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- 3. TRANSIÇÃO AO CLICAR EM LINKS ---
     document.addEventListener('click', (e) => {
         const link = e.target.closest('a');
-        if (link && link.hostname === window.location.hostname && !link.hash && link.target !== "_blank") {
+        if (!prefersReducedMotion && link && link.hostname === window.location.hostname && !link.hash && link.target !== "_blank") {
             const destination = link.href;
             
             // Evita disparar se for o link da própria página ou possuir evento onclick
@@ -312,7 +329,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     document.body.classList.add('site-loaded');
                     if (typeof updateProgressBar === 'function') updateProgressBar();
                 }, 100);
-            }, 1200);
+            }, loadingDelay);
         }
     });
 });

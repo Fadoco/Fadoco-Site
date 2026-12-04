@@ -14,6 +14,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnFechar = document.getElementById('btn-fechar');
     const sideMenu = document.getElementById('side-menu');
 
+    const fecharMenu = (restaurarFoco) => {
+        if (!sideMenu) return;
+        sideMenu.classList.remove('active');
+        document.body.classList.remove('no-scroll');
+        if (btnMenu) {
+            btnMenu.setAttribute('aria-expanded', 'false');
+            if (restaurarFoco) btnMenu.focus();
+        }
+    };
+
     if (btnMenu && sideMenu) {
         btnMenu.addEventListener('click', () => {
             sideMenu.classList.add('active');
@@ -24,17 +34,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (btnFechar && sideMenu) {
         btnFechar.addEventListener('click', () => {
-            sideMenu.classList.remove('active');
-            document.body.classList.remove('no-scroll');
-            if (btnMenu) btnMenu.setAttribute('aria-expanded', 'false');
+            fecharMenu(true);
         });
     }
 
-    // Fechar ao clicar fora do menu ou pressionar ESC para melhor UX
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && sideMenu?.classList.contains('active')) {
+            fecharMenu(true);
+        }
+    });
+
+    // Fechar ao clicar fora do menu sem roubar o foco do elemento escolhido.
     document.addEventListener('click', (e) => {
         if (sideMenu && sideMenu.classList.contains('active')) {
-            if (!sideMenu.contains(e.target) && !btnMenu.contains(e.target)) {
-                btnFechar.click();
+            if (!sideMenu.contains(e.target) && btnMenu && !btnMenu.contains(e.target)) {
+                fecharMenu(false);
             }
         }
     });

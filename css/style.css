@@ -16,7 +16,148 @@
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
         scroll-behavior: auto !important;
+    }
+}
+
+.app-update-check {
+    position: fixed;
+    z-index: 9998;
+    right: 20px;
+    bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    max-width: calc(100vw - 32px);
+    padding: 10px 16px;
+    border: 1px solid var(--primary-neon);
+    border-radius: 999px;
+    background: rgba(5, 10, 25, 0.94);
+    color: #fff;
+    box-shadow: 0 0 18px rgba(0, 212, 255, 0.3);
+    font: 700 0.8rem 'Orbitron', sans-serif;
+    cursor: pointer;
+}
+
+.app-update-check:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+.app-update-dialog {
+    width: min(92vw, 32rem);
+    max-height: min(82vh, 42rem);
+    margin: auto;
+    padding: 24px;
+    overflow: auto;
+    border: 1px solid var(--primary-neon);
+    border-radius: 16px;
+    background: rgba(5, 10, 25, 0.98);
+    color: #fff;
+    box-shadow: 0 0 32px rgba(0, 212, 255, 0.24);
+}
+
+.app-update-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(4px);
+}
+
+.app-update-dialog h2 {
+    margin-bottom: 12px;
+    color: var(--primary-neon);
+    font: 700 1.15rem 'Orbitron', sans-serif;
+}
+
+.app-update-version {
+    margin-bottom: 8px;
+    color: #d7ccff;
+    font-weight: 700;
+}
+
+.app-update-notes,
+.app-update-message {
+    margin-bottom: 16px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.app-update-message {
+    color: #b8eaff;
+}
+
+.app-update-progress {
+    display: block;
+    width: 100%;
+    height: 10px;
+    margin: 0 0 12px;
+    accent-color: var(--primary-neon);
+}
+
+.app-update-progress[hidden] {
+    display: none;
+}
+
+.app-update-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.app-update-actions button {
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 1px solid var(--primary-neon);
+    border-radius: 8px;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.app-update-primary {
+    background: #075d75;
+}
+
+.app-update-dismiss {
+    background: transparent;
+}
+
+.app-update-actions button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+.app-update-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (max-width: 480px) {
+    .app-update-check {
+        right: 12px;
+        bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+        font-size: 0.72rem;
+    }
+
+    .app-update-dialog {
+        padding: 20px;
+    }
+
+    .app-update-actions {
+        flex-direction: column;
+    }
+
+    .app-update-actions button {
+        width: 100%;
     }
 }
 
@@ -161,6 +302,23 @@
     padding: 0;
     box-sizing: border-box;
     font-family: 'Roboto', sans-serif;
+}
+
+:focus-visible {
+    outline: 3px solid var(--primary-neon);
+    outline-offset: 3px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 html, body {
@@ -440,9 +598,13 @@ header li a {
     position: absolute;
     top: 30px;
     right: 30px;
+    padding: 0;
+    border: 0;
+    background: transparent;
     font-size: 2.5rem;
     color: white;
     cursor: pointer;
+    line-height: 1;
 }
 
 /* Overlay de fundo para quando o menu lateral está aberto */
@@ -1619,12 +1781,16 @@ header li a {
     position: absolute;
     top: 40px;
     right: 60px;
+    padding: 0;
+    border: 0;
+    background: transparent;
     color: white;
     font-size: 50px;
     font-weight: bold;
     cursor: pointer;
     transition: 0.3s;
     z-index: 11000; /* Garante que o X fique acima de tudo */
+    line-height: 1;
 }
 
 .close-overlay:hover {
@@ -1856,6 +2022,9 @@ header li a {
 
 /* Estrela de toggle dentro do card */
 .fav-toggle {
+    padding: 4px;
+    border: 0;
+    background: transparent;
     position: absolute;
     top: 12px;
     right: 12px;
@@ -1912,6 +2081,7 @@ header li a {
     font-weight: bold;
     font-size: 1.2rem;
     border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 0;
 }
 
 .remove-fav-btn:hover {

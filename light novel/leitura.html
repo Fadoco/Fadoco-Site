@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lendo Capítulo | Star Hub</title>    
     <link rel="stylesheet" href="../css/light-novel.css">
+    <noscript><link rel="stylesheet" href="../css/no-js.css"></noscript>
     <!-- As fontes agora são importadas diretamente em light-novel.css -->
 </head>
 <body class="leitura-page">
@@ -28,12 +29,12 @@
         <h1 id="cap-titulo" class="capitulo-titulo-exibido">Carregando...</h1>
         
         <div class="menu-extra">
-            <button id="btn-menu" class="btn-menu" data-tooltip="Abrir Terminal de Navegação">INDEX</button>
+            <button id="btn-menu" class="btn-menu" data-tooltip="Abrir Terminal de Navegação" aria-label="Abrir Menu Lateral" aria-expanded="false" aria-controls="side-menu">INDEX</button>
         </div>
     </header>
 
     <nav id="side-menu" class="side-menu">
-        <span id="btn-fechar" class="btn-fechar">&times;</span>
+        <button type="button" id="btn-fechar" class="btn-fechar" aria-label="Fechar Menu Lateral">&times;</button>
         <ul>
             <li><a href="../index.html">INÍCIO</a></li>
             <li><a href="personagem.html">LIGHT NOVEL</a></li>
@@ -44,9 +45,10 @@
         </ul>
     </nav>
 
-    <main class="container-leitura">
+    <main class="container-leitura" id="main-content">
         <div class="conteudo-capitulo reveal-section" id="conteudo-capitulo">
             <!-- Texto injetado aqui -->
+            <noscript><p>Ative o JavaScript para carregar este capítulo.</p></noscript>
         </div>
     </main>
 
@@ -74,11 +76,12 @@
     <script src="../js/script-favoritos.js" defer></script>
     <script src="../js/script-transição.js" defer></script>
     <script src="../js/script.js" defer></script>
+    <script src="../js/app-updater.js" defer></script>
     <script src="leitura.js" defer></script>
 
     <!-- Containers para o funcionamento do Lightbox -->
     <div id="overlay" class="overlay">
-        <span class="close-overlay" onclick="fecharAmpliacao()" data-tooltip="Fechar">&times;</span>
+        <button type="button" class="close-overlay" onclick="fecharAmpliacao()" data-tooltip="Fechar" aria-label="Fechar ampliação">&times;</button>
         <div id="conteudo-expandido"></div>
     </div>
 
@@ -86,6 +89,6 @@
         <div id="favorites-grid" class="fav-content"></div>
     </div>
 
-    <button id="back-to-top" data-tooltip="Órbita Inicial">▲</button>
+    <button id="back-to-top" data-tooltip="Órbita Inicial" aria-label="Voltar ao topo">▲</button>
 </body>
 </html>
