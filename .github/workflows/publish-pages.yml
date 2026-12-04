@@ -88,7 +88,7 @@ jobs:
           packages: platform-tools
 
       - name: Install Android SDK packages
-        run: sdkmanager --install "platform-tools" "build-tools;36.0.0" "platforms;android-37"
+        run: sdkmanager --install "platform-tools" "build-tools;36.0.0" "platforms;android-37.0"
 
       - name: Configure release signing
         env:
