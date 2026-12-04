@@ -2,6 +2,8 @@
     const capacitor = window.Capacitor;
     if (!capacitor || capacitor.getPlatform() !== 'android') return;
 
+    document.documentElement.classList.add('app-android');
+
     const plugin = capacitor.Plugins && capacitor.Plugins.AppUpdate;
     if (!plugin) {
         console.error('O plugin nativo de atualização do Star Hub não está disponível.');
@@ -167,13 +169,14 @@
             && downloaded;
         activeUpdate = update;
         downloaded = Boolean(alreadyDownloaded);
+        dialog.classList.add('app-update-dialog--available');
         title.textContent = 'Nova atualização disponível';
         versionLabel.textContent = `Versão ${update.version}`;
         notes.textContent = update.notes || 'Uma nova versão do Star Hub está pronta.';
         progress.hidden = true;
         progress.removeAttribute('value');
         primaryButton.hidden = false;
-        primaryButton.textContent = downloaded ? 'Instalar atualização' : 'Baixar e instalar';
+        primaryButton.textContent = downloaded ? 'Instalar atualização' : 'Atualizar agora';
         primaryButton.disabled = false;
         dismissButton.hidden = false;
         dismissButton.textContent = 'Agora não';
@@ -185,6 +188,7 @@
 
     const showDialogMessage = (heading, message) => {
         activeUpdate = null;
+        dialog.classList.remove('app-update-dialog--available');
         title.textContent = heading;
         versionLabel.textContent = '';
         notes.textContent = '';
