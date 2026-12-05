@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070a13">
+    <meta name="description" content="Configurações do aplicativo Star Hub.">
+    <title>Configurações | Star Hub</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.youtube.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; font-src 'self'; frame-src https://www.youtube.com https://www.tiktok.com; connect-src 'self' https:;">
+    <script src="js/app-platform.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/app-shell.css">
+</head>
+<body class="settings-document">
+    <a href="#main-content" class="skip-to-content">Ir para conteúdo principal</a>
+    <main id="main-content" role="main">
+        <section class="app-settings-page" aria-labelledby="settings-title">
+            <h1 id="settings-title">Configurações</h1>
+            <p class="app-settings-intro">Gerencie as opções e informações do aplicativo Star Hub.</p>
+
+            <div class="app-settings-content" data-app-settings hidden>
+                <section class="app-settings-section" aria-labelledby="accessibility-title">
+                    <h2 id="accessibility-title">Acessibilidade e uso</h2>
+                    <label for="app-text-size">Tamanho do texto</label>
+                    <select class="app-settings-select" id="app-text-size">
+                        <option value="small">Compacto (90%)</option>
+                        <option value="normal">Padrão (100%)</option>
+                        <option value="large">Ampliado (112%)</option>
+                    </select>
+
+                    <label for="app-motion-mode">Animações</label>
+                    <select class="app-settings-select" id="app-motion-mode">
+                        <option value="system">Usar configuração do dispositivo</option>
+                        <option value="reduced">Reduzir animações</option>
+                    </select>
+
+                    <label class="app-settings-checkbox" for="app-data-saver">
+                        <input id="app-data-saver" type="checkbox">
+                        Economizar dados e evitar pré-carregamentos
+                    </label>
+                    <p>Vídeos externos só carregam quando você tocar para abrir.</p>
+                </section>
+
+                <section class="app-settings-section" aria-labelledby="updates-title">
+                    <h2 id="updates-title">Atualizações</h2>
+                    <p>Confira se há uma nova versão do aplicativo.</p>
+                    <button class="app-settings-action" id="app-check-updates" type="button">Verificar atualizações</button>
+                </section>
+
+                <section class="app-settings-section" aria-labelledby="about-title">
+                    <h2 id="about-title">Sobre o aplicativo</h2>
+                    <p id="app-version-label" aria-live="polite">Versão instalada: consultando…</p>
+                    <a class="app-settings-action" href="https://fadoco.github.io/Fadoco-Site/" target="_blank" rel="noopener noreferrer">Abrir site do Star Hub</a>
+                </section>
+            </div>
+
+            <p class="app-settings-fallback" data-settings-fallback>
+                Estas configurações estão disponíveis no aplicativo Android.
+                <a href="index.html">Voltar ao Star Hub</a>
+            </p>
+        </section>
+    </main>
+    <script src="js/app-shell.js" defer></script>
+    <script src="js/app-updater.js" defer></script>
+</body>
+</html>

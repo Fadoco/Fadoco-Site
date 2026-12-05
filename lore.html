@@ -13,14 +13,14 @@
     <meta property="og:image:height" content="630">
     <meta property="og:type" content="website">
     <meta name="theme-color" content="#8a2be2">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.youtube.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; media-src 'self' https:; font-src 'self' https://fonts.gstatic.com; frame-src https://www.youtube.com https://www.tiktok.com; connect-src 'self' https:;">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.youtube.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; font-src 'self'; frame-src https://www.youtube.com https://www.tiktok.com; connect-src 'self' https:;">
+    <script src="js/app-platform.js"></script>
     <link rel="dns-prefetch" href="https://www.youtube.com">
     <link rel="dns-prefetch" href="https://www.tiktok.com">
     <link rel="dns-prefetch" href="https://www.instagram.com">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/lore-enhancements.css">
+    <link rel="stylesheet" href="css/app-shell.css">
     <noscript><link rel="stylesheet" href="css/no-js.css"></noscript>
 </head>
 <body>
@@ -29,7 +29,7 @@
         <div class="scanlines"></div>
         <div class="noise"></div>
         <video class="loading-video" autoplay loop muted playsinline aria-hidden="true">
-            <source src="img/personagem-carregamento.mp4" type="video/mp4">
+            <source data-src="img/personagem-carregamento.mp4" type="video/mp4">
         </video>
         <div class="loading-content">
             <p class="loading-text">Sintonizando com o universo</p>
@@ -38,7 +38,7 @@
     </div>
 
     <video class="background" autoplay loop muted playsinline preload="metadata" decoding="async" aria-hidden="true">
-        <source src="img/Background.mp4" type="video/mp4">
+        <source data-src="img/Background.mp4" type="video/mp4">
         <img src="img/Background (1).gif" alt="" loading="lazy" decoding="async" aria-hidden="true">
     </video>
     <!-- Acessibilidade: Skip to content link -->
@@ -217,6 +217,7 @@
 
     <script defer src="js/script.js"></script>
     <script defer src="js/script-transição.js"></script>
+    <script defer src="js/app-shell.js"></script>
     <script defer src="js/app-updater.js"></script>
 
 </body>

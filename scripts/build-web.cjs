@@ -3,7 +3,7 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
 const output = path.join(root, 'www');
-const contentDirectories = ['css', 'img', 'js', 'light novel', 'pagina-gostos'];
+const contentDirectories = ['css', 'fonts', 'img', 'js', 'light novel', 'pagina-gostos'];
 const textExtensions = new Set(['.html', '.css', '.js', '.json']);
 const largeAssetLimit = 1024 * 1024;
 const sourceFiles = [

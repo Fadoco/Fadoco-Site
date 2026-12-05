@@ -13,13 +13,12 @@
     <meta property="og:image:height" content="630">
     <meta property="og:type" content="website">
     <meta name="theme-color" content="#00d4ff">
-    
+
     <!-- Security: Content Security Policy -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.youtube.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; media-src 'self' https:; font-src 'self' https://fonts.gstatic.com; frame-src https://www.youtube.com https://www.tiktok.com; connect-src 'self' https:;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.youtube.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; font-src 'self'; frame-src https://www.youtube.com https://www.tiktok.com; connect-src 'self' https:;">
+    <script src="js/app-platform.js"></script>
     
     <!-- Performance: Preconnect para Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     
     <!-- Performance: DNS Prefetch para externos -->
     <link rel="dns-prefetch" href="https://www.youtube.com">
@@ -27,6 +26,7 @@
     <link rel="dns-prefetch" href="https://www.instagram.com">
     
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/app-shell.css">
     <noscript><link rel="stylesheet" href="css/no-js.css"></noscript>
     
     <!-- Performance: Optimize image loading strategy -->
@@ -56,7 +56,7 @@
         <div class="scanlines"></div>
         <div class="noise"></div>
         <video class="loading-video" autoplay loop muted playsinline>
-            <source src="img/personagem-carregamento.mp4" type="video/mp4">
+            <source data-src="img/personagem-carregamento.mp4" type="video/mp4">
         </video>
         <div class="loading-content">
             <p class="loading-text">Sintonizando com o universo</p>
@@ -68,7 +68,7 @@
     <a href="#main-content" class="skip-to-content">Ir para conteúdo principal</a>
 
     <video class="background" autoplay loop muted playsinline preload="metadata" decoding="async" aria-hidden="true">
-        <source src="img/Background.mp4" type="video/mp4">
+        <source data-src="img/Background.mp4" type="video/mp4">
         <!-- Fallback para navegadores antigos -->
         <img src="img/Background (1).gif" alt="" loading="lazy" decoding="async" aria-hidden="true">
     </video>
@@ -105,6 +105,46 @@
     </nav>
 
     <main id="main-content" role="main">
+        <section class="app-dashboard" aria-labelledby="app-dashboard-title">
+            <div class="app-dashboard-welcome">
+                <img src="img/Logo.jpg" alt="Fadoco, personagem do Star Hub" class="app-dashboard-logo">
+                <div>
+                    <p class="app-dashboard-eyebrow">STAR HUB • FADOCO</p>
+                    <h1 id="app-dashboard-title">Seu universo em um só lugar</h1>
+                    <p>Escolha por onde quer explorar.</p>
+                </div>
+            </div>
+
+            <h2 class="app-dashboard-heading">Acesse seus conteúdos</h2>
+            <div class="app-dashboard-grid">
+                <a class="app-destination-card" href="lore.html">
+                    <span class="app-destination-icon" aria-hidden="true">✦</span>
+                    <span class="app-destination-title">Lore</span>
+                    <span class="app-destination-description">Aqui contarei um pouco sobre mim e sobre meu personagem Fadoco. Espero que você goste de sua viagem interestelar.</span>
+                </a>
+                <a class="app-destination-card" href="light novel/personagem.html">
+                    <span class="app-destination-icon" aria-hidden="true">📖</span>
+                    <span class="app-destination-title">Light Novel</span>
+                    <span class="app-destination-description">Aprofunde-se na narrativa oficial, explorando os capítulos e segredos do universo de Fadoco.</span>
+                </a>
+                <a class="app-destination-card" href="gostos.html">
+                    <span class="app-destination-icon" aria-hidden="true">🎮</span>
+                    <span class="app-destination-title">Gostos</span>
+                    <span class="app-destination-description">Navegue pelos meus Gostos pessoais: uma curadoria estelar de animes, jogos, filmes e músicas que moldaram meu universo.</span>
+                </a>
+                <a class="app-destination-card" href="artes.html">
+                    <span class="app-destination-icon" aria-hidden="true">🎨</span>
+                    <span class="app-destination-title">Artes</span>
+                    <span class="app-destination-description">Veja as representações visuais do meu personagem e outras criações artísticas que dão vida a este universo.</span>
+                </a>
+                <a class="app-destination-card" href="redes_sociais.html">
+                    <span class="app-destination-icon" aria-hidden="true">📡</span>
+                    <span class="app-destination-title">Redes sociais</span>
+                    <span class="app-destination-description">Acompanhe meu trabalho de perto ou entre em contato através das minhas principais redes sociais e canais oficiais.</span>
+                </a>
+            </div>
+        </section>
+
         <section class="home home-hero reveal-section" id="hero">
             <div class="hero-container">
                 <div class="hero-avatar">
@@ -219,6 +259,7 @@
     <script src="js/script-favoritos.js" defer></script>
     <script src="js/script-transição.js" defer></script>
     <script src="js/script.js" defer></script>
+    <script src="js/app-shell.js" defer></script>
     <script src="js/app-updater.js" defer></script>
 </body>
 </html>

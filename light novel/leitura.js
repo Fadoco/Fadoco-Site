@@ -1,11 +1,14 @@
 // Lógica do sistema de leitura dinâmica
 document.addEventListener('DOMContentLoaded', () => {
     const params = new URLSearchParams(window.location.search);
-    let capId = parseInt(params.get('id'));
-    if (isNaN(capId)) capId = 0;
+    let capId = Number.parseInt(params.get('id'), 10);
+    if (!Number.isInteger(capId) || capId < 0) capId = 0;
 
-    // Salva o progresso no navegador
-    localStorage.setItem('starhub_last_chapter', capId);
+    try {
+        localStorage.setItem('starhub_last_chapter', String(capId));
+    } catch (error) {
+        console.warn('Não foi possível salvar o último capítulo lido.', error);
+    }
 
     carregarConteudo(capId);
 });
@@ -196,14 +199,25 @@ function formatarConteudo(texto) {
 async function carregarConteudo(id) {
     const container = document.getElementById('conteudo-capitulo');
     const titulo = document.getElementById('cap-titulo');
-    if (!container) return;
+    if (!container || !titulo) return;
 
     try {
         const response = await fetch(`capitulos/capitulo_${id}.json`);
         if (!response.ok) throw new Error("Capítulo não localizado no servidor.");
 
         const data = await response.json();
+        if (!data || typeof data.titulo !== 'string' || !Array.isArray(data.conteudo)) {
+            throw new Error('O capítulo está vazio ou tem um formato inválido.');
+        }
         titulo.innerText = data.titulo;
+        if (data.conteudo.length === 0) {
+            const emptyMessage = document.createElement('p');
+            emptyMessage.setAttribute('role', 'status');
+            emptyMessage.textContent = 'Este capítulo ainda não tem conteúdo.';
+            container.replaceChildren(emptyMessage);
+            gerarNavegacao(id);
+            return;
+        }
 
         const blocos = [];
         let i = 0;
@@ -235,8 +249,44 @@ async function carregarConteudo(id) {
         container.innerHTML = blocos.join('');
         gerarNavegacao(id);
     } catch (err) {
-        container.innerHTML = `<p style="text-align:center; color:var(--primary-neon); padding: 40px;">SINAL PERDIDO: ${err.message}</p>`;
+        console.error(`Erro ao carregar o capítulo ${id}:`, err);
+        container.replaceChildren();
+        const message = document.createElement('p');
+        message.setAttribute('role', 'alert');
+        message.style.cssText = 'text-align:center;color:var(--primary-neon);padding:40px;';
+        message.textContent = `SINAL PERDIDO: ${err instanceof Error ? err.message : 'não foi possível carregar o capítulo.'}`;
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.className = 'btn-voltar';
+        retry.textContent = 'Tentar novamente';
+        retry.addEventListener('click', () => carregarConteudo(id));
+        container.append(message, retry);
     }
+}
+
+function salvarProgressoLeitura(id) {
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const progress = maxScroll === 0 ? 0 : Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    try {
+        localStorage.setItem(`starhub_reading_progress_${id}`, String(progress));
+    } catch (error) {
+        console.warn('Não foi possível salvar a posição da leitura.', error);
+    }
+}
+
+function restaurarProgressoLeitura(id) {
+    let progress = 0;
+    try {
+        progress = Number(localStorage.getItem(`starhub_reading_progress_${id}`));
+    } catch (error) {
+        console.warn('Não foi possível recuperar a posição da leitura.', error);
+    }
+
+    if (!Number.isFinite(progress) || progress <= 0 || progress >= 1) return;
+    window.requestAnimationFrame(() => {
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        window.scrollTo({ top: maxScroll * progress, behavior: 'auto' });
+    });
 }
 
 async function gerarNavegacao(currentId) {
@@ -245,6 +295,7 @@ async function gerarNavegacao(currentId) {
     if (existingNav) existingNav.remove();
 
     const main = document.querySelector('.container-leitura');
+    if (!main) return;
     const nav = document.createElement('div');
     nav.id = 'nav-leitura';
     nav.className = 'nav-leitura-container';
@@ -261,7 +312,9 @@ async function gerarNavegacao(currentId) {
             btnNext.innerText = 'PRÓXIMO REGISTRO →';
             nav.appendChild(btnNext);
         }
-    } catch (e) { /* Próximo capítulo não existe */ }
+    } catch (error) {
+        console.warn('Não foi possível verificar se há um próximo capítulo.', error);
+    }
 
     const btnFinish = document.createElement('a');
     btnFinish.href = 'personagem.html';
@@ -273,4 +326,17 @@ async function gerarNavegacao(currentId) {
     
     // Reinicia o scroll reveal para os novos elementos
     if (window.revealObserver) window.revealObserver.observe(nav);
+
+    let saveProgressTimeout;
+    let hasScrolledInChapter = false;
+    window.addEventListener('scroll', () => {
+        hasScrolledInChapter = true;
+        window.clearTimeout(saveProgressTimeout);
+        saveProgressTimeout = window.setTimeout(() => salvarProgressoLeitura(currentId), 400);
+    }, { passive: true });
+    window.addEventListener('pagehide', () => {
+        window.clearTimeout(saveProgressTimeout);
+        if (hasScrolledInChapter) salvarProgressoLeitura(currentId);
+    });
+    restaurarProgressoLeitura(currentId);
 }

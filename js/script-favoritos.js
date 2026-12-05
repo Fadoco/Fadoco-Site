@@ -9,8 +9,18 @@ document.addEventListener('DOMContentLoaded', () => {
     if (btnFavoritos && favOverlay) {
         btnFavoritos.addEventListener('click', () => {
             renderFavorites();
-            favOverlay.style.display = 'flex';
+            if (typeof window.openAccessibleOverlay === 'function') {
+                window.openAccessibleOverlay(favOverlay, btnFavoritos);
+            } else {
+                favOverlay.style.display = 'flex';
+                favOverlay.setAttribute('aria-hidden', 'false');
+            }
             document.body.classList.add('no-scroll');
+        });
+        favOverlay.addEventListener('click', (event) => {
+            if (event.target === favOverlay && typeof window.fecharFavoritos === 'function') {
+                window.fecharFavoritos();
+            }
         });
     }
     updateFavCounter();
@@ -26,6 +36,19 @@ const safeLocalStorage = {
         try { localStorage.setItem(key, value); } 
         catch (e) { console.warn("Erro ao salvar no localStorage:", e); }
     }
+};
+
+const readStoredArray = (key) => {
+    const raw = safeLocalStorage.get(key);
+    if (!raw) return [];
+    try {
+        const value = JSON.parse(raw);
+        if (Array.isArray(value)) return value;
+        console.warn(`O valor salvo em ${key} não é uma lista; usando lista vazia.`);
+    } catch (error) {
+        console.warn(`Não foi possível interpretar os dados salvos em ${key}.`, error);
+    }
+    return [];
 };
 
 // Sanitizar HTML - escapa tags perigosas
@@ -58,7 +81,7 @@ window.showNotification = (message) => {
 
 // --- 2. SISTEMA DE CONQUISTAS ---
 window.checkAchievement = (id) => {
-    let unlocked = JSON.parse(safeLocalStorage.get('unlocked-achievements') || '[]');
+    let unlocked = readStoredArray('unlocked-achievements');
     if (!unlocked.includes(id)) {
         unlocked.push(id);
         safeLocalStorage.set('unlocked-achievements', JSON.stringify(unlocked));
@@ -68,7 +91,7 @@ window.checkAchievement = (id) => {
 };
 
 window.updateAchievementUI = () => {
-    const unlocked = JSON.parse(safeLocalStorage.get('unlocked-achievements') || '[]');
+    const unlocked = readStoredArray('unlocked-achievements');
     unlocked.forEach(id => {
         const el = document.querySelector(`[data-achievement="${id}"]`);
         if (el) el.classList.add('unlocked');
@@ -77,7 +100,7 @@ window.updateAchievementUI = () => {
 
 // --- 3. GESTÃO DE FAVORITOS ---
 window.updateFavCounter = () => {
-    const favorites = JSON.parse(safeLocalStorage.get('user-favorites') || '[]');
+    const favorites = readStoredArray('user-favorites');
     const counter = document.getElementById('fav-counter');
     if (counter) {
         counter.innerText = favorites.length;
@@ -88,7 +111,8 @@ window.renderFavorites = () => {
     const favGrid = document.getElementById('favorites-grid');
     if (!favGrid) return;
     
-    const favorites = JSON.parse(safeLocalStorage.get('user-favorites') || '[]');
+    const favorites = readStoredArray('user-favorites')
+        .filter((favorite) => favorite && typeof favorite === 'object' && typeof favorite.title === 'string');
     favGrid.innerHTML = '';
     
     if (favorites.length === 0) {
@@ -205,11 +229,12 @@ window.toggleFavorite = (e, btn, directTitle = null) => {
         card = null;
     } else {
         card = btn ? btn.closest('.gostos-card') : null;
-        title = card.querySelector('h3')?.innerText;
+        title = card?.querySelector('h3')?.innerText;
     }
 
     if (!title) return;
-    let favorites = JSON.parse(safeLocalStorage.get('user-favorites') || '[]');
+    let favorites = readStoredArray('user-favorites')
+        .filter((favorite) => favorite && typeof favorite === 'object' && typeof favorite.title === 'string');
 
     if (favorites.some(f => f.title === title)) {
         favorites = favorites.filter(f => f.title !== title);
@@ -229,7 +254,7 @@ window.toggleFavorite = (e, btn, directTitle = null) => {
             img: card.querySelector('.card-img-container img')?.src || '',
             tags: Array.from(card.querySelectorAll('.tag')).map(t => t.innerText),
             categoryClass: Array.from(card.classList).find(c => c.startsWith('card-')),
-            favoritoTag: card.querySelector('.favorito-tag')?.innerHTML || null
+            favoritoTag: card.querySelector('.favorito-tag')?.textContent.trim() || null
         };
 
         favorites.push(favData);

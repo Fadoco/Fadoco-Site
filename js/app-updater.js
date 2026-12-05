@@ -19,12 +19,6 @@
     let downloaded = false;
     let checking = false;
 
-    const updateButton = document.createElement('button');
-    updateButton.className = 'app-update-check';
-    updateButton.type = 'button';
-    updateButton.textContent = 'Verificar atualizações';
-    updateButton.setAttribute('aria-describedby', 'app-update-status');
-
     const liveStatus = document.createElement('span');
     liveStatus.id = 'app-update-status';
     liveStatus.className = 'app-update-visually-hidden';
@@ -70,7 +64,7 @@
 
     actions.append(primaryButton, dismissButton);
     dialog.append(title, versionLabel, notes, progress, dialogStatus, actions);
-    document.body.append(updateButton, liveStatus, dialog);
+    document.body.append(liveStatus, dialog);
 
     const parseVersion = (value) => {
         if (typeof value !== 'string' || !/^\d+\.\d+\.\d+$/.test(value)) return null;
@@ -223,7 +217,6 @@
         checking = true;
         saveLastCheck();
         if (manual) {
-            updateButton.disabled = true;
             liveStatus.textContent = 'Consultando atualizações.';
         }
 
@@ -241,7 +234,6 @@
             }
         } finally {
             checking = false;
-            updateButton.disabled = false;
         }
     };
 
@@ -260,7 +252,7 @@
 
             const result = await plugin.installDownloadedUpdate();
             if (result.status === 'permission_required') {
-                showMessage('Permita a instalação nesta tela de configurações. Depois, volte ao Star Hub e toque em Instalar atualização.');
+                showMessage('Permita a instalação e toque novamente em Instalar atualização.');
                 primaryButton.textContent = 'Instalar atualização';
                 primaryButton.disabled = false;
                 return;
@@ -275,7 +267,7 @@
         }
     };
 
-    updateButton.addEventListener('click', () => checkForUpdate(true));
+    window.addEventListener('starhub:check-update', () => checkForUpdate(true));
     primaryButton.addEventListener('click', installUpdate);
     dismissButton.addEventListener('click', () => dialog.close());
 

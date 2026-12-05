@@ -131,10 +131,12 @@ window.carregarPlaylistYouTube = async function(pageToken = '') {
         loadMoreBtn.disabled = true;
     }
 
-    let url;
     try {
         // Acesso seguro ao localStorage
-        const favorites = safeStorageGostos.get('user-favorites') || [];
+        const storedFavorites = safeStorageGostos.get('user-favorites');
+        const favorites = Array.isArray(storedFavorites)
+            ? storedFavorites.filter((favorite) => favorite && typeof favorite.title === 'string')
+            : [];
 
         // Chamar YouTube API diretamente
         const params = new URLSearchParams({
@@ -145,10 +147,7 @@ window.carregarPlaylistYouTube = async function(pageToken = '') {
             pageToken: pageToken
         });
         
-        url = `${YT_CONFIG.API_URL}?${params.toString()}`;
-        console.log('📡 Chamando YouTube API:', url);
-        
-        const response = await fetch(url);
+        const response = await fetch(`${YT_CONFIG.API_URL}?${params.toString()}`);
         if (!response.ok) {
             throw new Error(`Erro HTTP: ${response.status}`);
         }
@@ -157,17 +156,26 @@ window.carregarPlaylistYouTube = async function(pageToken = '') {
         if (pageToken === '') musicasGrid.innerHTML = '';
 
         data.items?.forEach(item => {
-            const snippet = item.snippet;
-            const titulo = snippet.title;
-            if (titulo === "Deleted video" || titulo === "Private video" || !snippet.thumbnails) return;
-
-            const capa = snippet.thumbnails.medium?.url || 'img/mp3.jpg';
+            const snippet = item?.snippet;
+            const titulo = typeof snippet?.title === 'string' ? snippet.title.trim() : '';
+            if (!titulo || titulo === "Deleted video" || titulo === "Private video") return;
+            const descricao = typeof snippet.description === 'string' ? snippet.description.trim() : '';
+            const thumbnailCandidates = Object.values(snippet.thumbnails || {})
+                .map((thumbnail) => thumbnail?.url)
+                .filter((url) => typeof url === 'string');
+            const capa = thumbnailCandidates.find((url) => {
+                try {
+                    return new URL(url).protocol === 'https:';
+                } catch {
+                    return false;
+                }
+            }) || 'img/mp3.jpg';
             const isFavorited = favorites.some(f => f.title === titulo);
             
             // Adiciona ao pool global para que o botão Random (Sorteio) funcione com músicas
             poolGlobalGostos.push({
                 titulo: titulo,
-                descricao: snippet.description || "",
+                descricao,
                 imagem: capa,
                 tags: ['YouTube', 'Música'],
                 categoriaPai: 'musicas'
@@ -175,29 +183,50 @@ window.carregarPlaylistYouTube = async function(pageToken = '') {
 
             const card = document.createElement('div');
             card.className = `gostos-card card-musicas reveal-section ${isFavorited ? 'is-favorite' : ''}`;
-            card.setAttribute('data-search', `${titulo} youtube musica`.toLowerCase());
+            card.setAttribute('data-search', `${titulo} ${descricao} youtube musica`.toLowerCase());
             card.setAttribute('data-tooltip', 'Ver Detalhes');
             card.onclick = function() { ampliarCard(this); };
-            card.innerHTML = `
-                <div class="card-img-container"><img src="${capa}" alt="${titulo}" loading="lazy"></div>
-                <h3>${titulo}</h3>
-                <p>${(snippet.description || "").substring(0, 160)}...</p>
-                <div class="tags-list">
-                    <button type="button" class="tag" data-tag="YouTube">YouTube</button>
-                    <button type="button" class="tag" data-tag="Música">Música</button>
-                </div>
-                <button type="button" class="fav-toggle ${isFavorited ? 'active' : ''}" data-tooltip="Favoritar">★</button>
-            `;
-            card.querySelectorAll('.tag').forEach((tag) => {
+
+            const imageContainer = document.createElement('div');
+            imageContainer.className = 'card-img-container';
+            const image = document.createElement('img');
+            image.src = capa;
+            image.alt = titulo;
+            image.loading = 'lazy';
+            image.decoding = 'async';
+            image.addEventListener('error', () => {
+                image.src = 'img/mp3.jpg';
+            }, { once: true });
+            imageContainer.appendChild(image);
+
+            const title = document.createElement('h3');
+            title.textContent = titulo;
+            const description = document.createElement('p');
+            description.textContent = `${descricao.substring(0, 160)}${descricao.length > 160 ? '…' : ''}`;
+            const tagsList = document.createElement('div');
+            tagsList.className = 'tags-list';
+            const favoriteButton = document.createElement('button');
+            favoriteButton.type = 'button';
+            favoriteButton.className = `fav-toggle ${isFavorited ? 'active' : ''}`;
+            favoriteButton.dataset.tooltip = 'Favoritar';
+            favoriteButton.textContent = '★';
+            favoriteButton.setAttribute('aria-pressed', String(isFavorited));
+            favoriteButton.setAttribute('aria-label', `${isFavorited ? 'Remover dos' : 'Adicionar aos'} favoritos: ${titulo}`);
+
+            ['YouTube', 'Música'].forEach((tagText) => {
+                const tag = document.createElement('button');
+                tag.type = 'button';
+                tag.className = 'tag';
+                tag.dataset.tag = tagText;
+                tag.textContent = tagText;
                 tag.addEventListener('click', (event) => {
                     event.stopPropagation();
-                    filterByTag(tag.dataset.tag);
+                    filterByTag(tagText);
                 });
+                tagsList.appendChild(tag);
             });
-            const favToggle = card.querySelector('.fav-toggle');
-            favToggle.setAttribute('aria-pressed', String(isFavorited));
-            favToggle.setAttribute('aria-label', `${isFavorited ? 'Remover dos' : 'Adicionar aos'} favoritos: ${titulo}`);
-            favToggle.addEventListener('click', (event) => toggleFavorite(event, favToggle));
+            favoriteButton.addEventListener('click', (event) => toggleFavorite(event, favoriteButton));
+            card.append(imageContainer, title, description, tagsList, favoriteButton);
             musicasGrid.appendChild(card);
 
             // Ativa o efeito de reveal para o novo card do YouTube
@@ -215,18 +244,36 @@ window.carregarPlaylistYouTube = async function(pageToken = '') {
         ytPlaylistLoaded = true;
         atualizarInterfaceTags();
     } catch (error) {
-        console.error('❌ Erro ao carregar YouTube API:', error);
-        if (url) console.error('URL chamada:', url);
-        console.error('Detalhes:', error.message);
-        
-        // Mostrar erro específico para o usuário
-        if (!ytPlaylistLoaded) {
-            musicasGrid.innerHTML = `
-                <p style="color:#ff4b2b; grid-column: 1/-1; text-align:center; padding: 20px;">
-                    ⚠️ Erro ao carregar playlist do YouTube<br>
-                    <small style="font-size: 0.9em; opacity: 0.8;">${error.message}</small>
-                </p>
-            `;
+        console.error('Erro ao carregar playlist do YouTube:', error instanceof Error ? error.message : 'falha de rede ou resposta inválida');
+
+        if (musicasGrid) {
+            musicasGrid.querySelector('.music-load-error')?.remove();
+            const errorState = document.createElement('div');
+            errorState.className = 'music-load-error';
+            errorState.setAttribute('role', 'status');
+            errorState.style.cssText = 'grid-column:1/-1;text-align:center;padding:20px;';
+
+            const message = document.createElement('p');
+            message.textContent = navigator.onLine === false
+                ? 'Sem conexão. Os outros conteúdos locais continuam disponíveis.'
+                : 'Não foi possível carregar a playlist. Confira a conexão e tente novamente ou abra o link público.';
+            errorState.appendChild(message);
+
+            const retryButton = document.createElement('button');
+            retryButton.type = 'button';
+            retryButton.textContent = 'Tentar novamente';
+            retryButton.style.cssText = 'min-height:48px;padding:10px 18px;border:1px solid var(--primary-neon);border-radius:12px;background:rgba(0,212,255,.12);color:#fff;font:inherit;';
+            retryButton.addEventListener('click', () => {
+                errorState.remove();
+                carregarPlaylistYouTube(pageToken);
+            });
+            errorState.appendChild(retryButton);
+
+            if (!ytPlaylistLoaded) {
+                musicasGrid.replaceChildren(errorState);
+            } else {
+                musicasGrid.prepend(errorState);
+            }
         }
     } finally {
         isFetching = false;
@@ -241,6 +288,7 @@ window.carregarPlaylistYouTube = async function(pageToken = '') {
 const categoriasCarregadas = new Set();
 const poolGlobalGostos = [];
 const categoriasParaPrefetch = ['animes', 'jogos', 'filmes', 'series', 'desenhos'];
+const categoriasPrefetchadas = new Set();
 
 /**
  * Prefetch todos os JSONs de gostos para alimentar tags e sorteio
@@ -248,26 +296,49 @@ const categoriasParaPrefetch = ['animes', 'jogos', 'filmes', 'series', 'desenhos
 async function prefetchGostos() {
     const tagCloud = document.getElementById('tag-cloud');
     if (tagCloud) tagCloud.innerHTML = '<p style="color:var(--primary-neon); font-size:0.7rem; text-align:center; width:100%;">Sintonizando frequências das tags...</p>';
+    tagCloud?.setAttribute('aria-busy', 'true');
+    const failedCategories = [];
 
     for (const cat of categoriasParaPrefetch) {
+        if (categoriasPrefetchadas.has(cat)) continue;
         try {
             const response = await fetch(`./pagina-gostos/${cat}.json`);
-            if (!response.ok) continue;
+            if (!response.ok) throw new Error(`Resposta HTTP ${response.status}`);
             const data = await response.json();
-            const lista = data[cat] || [];
+            if (!data || !Array.isArray(data[cat])) throw new Error(`JSON inválido para ${cat}`);
+            const lista = data[cat];
             lista.forEach(item => {
                 const itemCompleto = { ...item, categoriaPai: cat };
                 poolGlobalGostos.push(itemCompleto);
-                (item.tags || []).forEach(t => allUniqueTags.add(t));
+                (Array.isArray(item.tags) ? item.tags : []).forEach((tag) => {
+                    if (typeof tag === 'string' && tag.trim()) allUniqueTags.add(tag);
+                });
             });
-        } catch (e) {
-            console.warn(`Erro no prefetch da categoria ${cat}:`, e);
+            categoriasPrefetchadas.add(cat);
+        } catch (error) {
+            failedCategories.push(cat);
+            console.warn(`Erro no prefetch da categoria ${cat}:`, error);
         }
     }
     atualizarInterfaceTags();
-    
-    // Sincroniza a primeira leva de músicas do YouTube para o pool de sorteio
-    carregarPlaylistYouTube();
+
+    if (tagCloud) {
+        tagCloud.removeAttribute('aria-busy');
+        if (failedCategories.length > 0) {
+            const status = document.createElement('p');
+            status.setAttribute('role', 'status');
+            status.textContent = 'Algumas tags não carregaram. Tente novamente.';
+            const retry = document.createElement('button');
+            retry.type = 'button';
+            retry.className = 'tag-cloud-item';
+            retry.textContent = 'Tentar novamente';
+            retry.addEventListener('click', prefetchGostos);
+            tagCloud.append(status, retry);
+        } else if (allUniqueTags.size === 0) {
+            tagCloud.textContent = 'Ainda não há tags disponíveis.';
+            tagCloud.setAttribute('role', 'status');
+        }
+    }
 }
 
 /**
@@ -324,10 +395,16 @@ window.carregarCategoriaJSON = async function(categoria) {
         grid.innerHTML = '';
         const errorDiv = document.createElement('div');
         errorDiv.style.cssText = "color:#ff4b2b; grid-column: 1/-1; text-align:center; padding: 30px; background: rgba(255,0,0,0.05); border-radius: 15px; border: 1px dashed #ff4b2b; margin: 20px 0;";
-        errorDiv.innerHTML = `
-            <p style="font-family: 'Orbitron', sans-serif; font-size: 0.8rem; margin-bottom: 5px;">${sanitizeHTML(mensagemCustom)}</p>
-            <p style="font-size: 0.6rem; opacity: 0.7;">Detalhe: ${sanitizeHTML(error.message)}</p>
-        `;
+        const errorMessage = document.createElement('p');
+        errorMessage.setAttribute('role', 'status');
+        errorMessage.style.fontFamily = "'Orbitron', sans-serif";
+        errorMessage.textContent = mensagemCustom;
+        const retryButton = document.createElement('button');
+        retryButton.type = 'button';
+        retryButton.textContent = 'Tentar novamente';
+        retryButton.style.cssText = 'min-height:48px;padding:10px 18px;border:1px solid var(--primary-neon);border-radius:12px;background:rgba(0,212,255,.12);color:#fff;font:inherit;';
+        retryButton.addEventListener('click', () => carregarCategoriaJSON(categoria));
+        errorDiv.append(errorMessage, retryButton);
         grid.appendChild(errorDiv);
     }
 };
@@ -340,11 +417,10 @@ function renderizarCategoria(lista, gridId) {
      */
     const grid = document.getElementById(gridId);
     
-    let favorites = [];
-    try {
-        const stored = localStorage.getItem('user-favorites');
-        if (stored) favorites = JSON.parse(stored);
-    } catch (e) { favorites = []; }
+    const storedFavorites = safeStorageGostos.get('user-favorites');
+    const favorites = Array.isArray(storedFavorites)
+        ? storedFavorites.filter((favorite) => favorite && typeof favorite.title === 'string')
+        : [];
 
     grid.innerHTML = '';
     
@@ -440,6 +516,14 @@ function renderizarCategoria(lista, gridId) {
         }
     });
 
+    if (lista.length === 0) {
+        const emptyMessage = document.createElement('p');
+        emptyMessage.className = 'category-empty-message';
+        emptyMessage.setAttribute('role', 'status');
+        emptyMessage.textContent = 'Ainda não há itens nesta categoria.';
+        grid.appendChild(emptyMessage);
+    }
+
     // Atualiza a interface da nuvem de tags
     atualizarInterfaceTags();
 }
@@ -522,25 +606,48 @@ const inicializarEventosGostos = () => {
                 // Cria um elemento temporário para o ampliarCard processar
                 const tempCard = document.createElement('div');
                 tempCard.className = `gostos-card card-${randomItem.categoriaPai}`;
-                const validTags = (randomItem.tags || []).filter(t => t.trim() !== "");
-                
-                tempCard.innerHTML = `
-                    <div class="card-img-container"><img src="${randomItem.imagem}" alt="${randomItem.titulo}"></div>
-                    <h3>${randomItem.titulo}</h3>
-                    <p>${randomItem.descricao}</p>
-                    <div class="tags-list">${validTags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
-                `;
+                const title = document.createElement('h3');
+                title.textContent = typeof randomItem.titulo === 'string' ? randomItem.titulo : 'Sem título';
+                const description = document.createElement('p');
+                description.textContent = typeof randomItem.descricao === 'string' ? randomItem.descricao : 'Sem descrição';
+                const imageContainer = document.createElement('div');
+                imageContainer.className = 'card-img-container';
+                const image = document.createElement('img');
+                image.src = typeof randomItem.imagem === 'string' ? randomItem.imagem : 'img/default.jpg';
+                image.alt = title.textContent;
+                imageContainer.appendChild(image);
+                const tagsList = document.createElement('div');
+                tagsList.className = 'tags-list';
+                const validTags = (Array.isArray(randomItem.tags) ? randomItem.tags : [])
+                    .filter((tag) => typeof tag === 'string' && tag.trim() !== '');
+                validTags.forEach((tagText) => {
+                    const tag = document.createElement('span');
+                    tag.className = 'tag';
+                    tag.textContent = tagText;
+                    tagsList.appendChild(tag);
+                });
+                tempCard.append(imageContainer, title, description, tagsList);
                 
                 // Adiciona informações de favorito se existirem para o modal expandido
                 if (randomItem.favorito) {
                     const favTag = document.createElement('div');
                     favTag.className = 'favorito-tag';
                     favTag.style.display = 'flex';
-                    favTag.setAttribute('onclick', "event.stopPropagation(); ampliarImagem(this.querySelector('.mini-img'))");
-                    favTag.innerHTML = `
-                        <span>Favorito: ${randomItem.favorito.texto}</span>
-                        <img src="${randomItem.favorito.imagem}" class="mini-img" onclick="event.stopPropagation(); ampliarImagem(this)">
-                    `;
+                    const favoriteText = document.createElement('span');
+                    favoriteText.textContent = `Favorito: ${typeof randomItem.favorito.texto === 'string' ? randomItem.favorito.texto : ''}`;
+                    const favoriteImage = document.createElement('img');
+                    favoriteImage.src = typeof randomItem.favorito.imagem === 'string' ? randomItem.favorito.imagem : 'img/default.jpg';
+                    favoriteImage.alt = `Imagem favorita de ${title.textContent}`;
+                    favoriteImage.className = 'mini-img';
+                    favoriteImage.addEventListener('click', (event) => {
+                        event.stopPropagation();
+                        ampliarImagem(favoriteImage);
+                    });
+                    favTag.addEventListener('click', (event) => {
+                        event.stopPropagation();
+                        ampliarImagem(favoriteImage);
+                    });
+                    favTag.append(favoriteText, favoriteImage);
                     tempCard.appendChild(favTag);
                 }
 
@@ -572,8 +679,21 @@ const inicializarEventosGostos = () => {
         });
     }
 
-    const applyFilters = () => {
-        const term = searchInput?.value.toLowerCase().trim() || '';
+    let searchLoadPromise = null;
+    const applyFilters = async () => {
+        let term = searchInput?.value.toLowerCase().trim() || '';
+        if (term && categoriasParaPrefetch.some((categoria) => !categoriasCarregadas.has(categoria))) {
+            searchInput?.setAttribute('aria-busy', 'true');
+            if (!searchLoadPromise) {
+                searchLoadPromise = Promise.all(categoriasParaPrefetch.map((categoria) => carregarCategoriaJSON(categoria)))
+                    .finally(() => {
+                        searchLoadPromise = null;
+                        searchInput?.removeAttribute('aria-busy');
+                    });
+            }
+            await searchLoadPromise;
+            term = searchInput?.value.toLowerCase().trim() || '';
+        }
         let globalVisibleCount = 0;
 
         // Filtra todos os cards
@@ -621,7 +741,9 @@ const inicializarEventosGostos = () => {
         console.log(`🔍 Filtro: "${term}" | Resultados: ${globalVisibleCount}`);
     };
 
-    searchInput?.addEventListener('input', debounce(applyFilters, 300));
+    searchInput?.addEventListener('input', debounce(() => {
+        applyFilters().catch((error) => console.error('Não foi possível filtrar os gostos.', error));
+    }, 300));
 
     // Inicia a coleta de dados de todos os JSONs para alimentar as tags e o sorteio
     prefetchGostos();

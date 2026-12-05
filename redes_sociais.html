@@ -13,11 +13,11 @@
     <meta property="og:image:height" content="630">
     <meta property="og:type" content="website">
     <meta name="theme-color" content="#00d4ff">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.youtube.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; media-src 'self' https:; font-src 'self' https://fonts.gstatic.com; frame-src https://www.youtube.com https://www.tiktok.com; connect-src 'self' https:;">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.youtube.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; font-src 'self'; frame-src https://www.youtube.com https://www.tiktok.com; connect-src 'self' https:;">
+    <script src="js/app-platform.js"></script>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/contato-enhancements.css">
+    <link rel="stylesheet" href="css/app-shell.css">
     <noscript><link rel="stylesheet" href="css/no-js.css"></noscript>
 </head>
 <body>
@@ -26,7 +26,7 @@
         <div class="scanlines"></div>
         <div class="noise"></div>
         <video class="loading-video" autoplay loop muted playsinline aria-hidden="true" preload="metadata" decoding="async">
-            <source src="img/personagem-carregamento.mp4" type="video/mp4">
+            <source data-src="img/personagem-carregamento.mp4" type="video/mp4">
         </video>
         <div class="loading-content">
             <p class="loading-text">Sintonizando com o universo</p>
@@ -35,7 +35,7 @@
     </div>
 
     <video class="background" autoplay loop muted playsinline preload="metadata" decoding="async" aria-hidden="true">
-        <source src="img/Background.mp4" type="video/mp4">
+        <source data-src="img/Background.mp4" type="video/mp4">
         <img src="img/Background (1).gif" alt="" loading="lazy" decoding="async" aria-hidden="true">
     </video>
     <!-- Barra de Progresso de Leitura -->
@@ -89,7 +89,8 @@
         <h2 class="subtitulo-card"><span class="social-name youtube">Fadoco_Edits</span> <br> <span class="social-name youtube">YOUTUBE</span></h2>
         <div class="social-quote-block youtube">Onde minhas edições ganham vida e histórias se desdobram em movimento...</div>
         <div class="video-preview-container">
-            <iframe src="https://www.youtube.com/embed/9ycveKlQUtA?autoplay=1&mute=1&loop=1&playlist=9ycveKlQUtA&controls=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen title="Fadoco Edits" loading="lazy" decoding="async"></iframe>
+            <iframe data-src="https://www.youtube.com/embed/9ycveKlQUtA?autoplay=0&mute=1&loop=1&playlist=9ycveKlQUtA&controls=1" frameborder="0" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen title="Prévia do canal Fadoco Edits no YouTube" loading="lazy"></iframe>
+            <noscript><a href="https://www.youtube.com/channel/UCbGVdb1UueHEUBH7efKDRtw" target="_blank" rel="noopener noreferrer">Abrir canal Fadoco Edits no YouTube</a></noscript>
         </div>
         <a href="https://www.youtube.com/channel/UCbGVdb1UueHEUBH7efKDRtw" target="_blank" rel="noopener noreferrer" class="btn-visitar" data-tooltip="Ir para o YouTube">Visitar Canal</a>
     </div>
@@ -101,7 +102,7 @@
     <h2 class="subtitulo-card"><span class="social-name tiktok">Fadoco_Edits</span> <br> <span class="social-name tiktok">TikTok</span></h2>
     <div class="social-quote-block tiktok">Sons, movimento e criatividade condensados em 60 segundos de pura energia...</div>
     <div class="video-preview-container">
-        <video autoplay muted loop playsinline class="video-local" decoding="async" preload="metadata">
+        <video muted loop playsinline controls class="video-local" preload="none">
             <source src="img/SnapVid.Net_7364363821319818501-hd.mp4" type="video/mp4">
             Seu navegador não suporta vídeos.
         </video>
@@ -128,7 +129,8 @@
         <h2 class="subtitulo-card"><span class="social-name gameplay">Fadoco</span> <br> <span class="social-name gameplay">GAMEPLAY</span></h2>
         <div class="social-quote-block gameplay">Aventuras digitais ao vivo, onde cada sessão é uma jornada através de mundos desconhecidos...</div>
         <div class="video-preview-container">
-            <iframe src="https://www.youtube.com/embed/oC8zxGMloFI?autoplay=1&mute=1&loop=1&playlist=oC8zxGMloFI&controls=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen loading="lazy" decoding="async"></iframe>
+            <iframe data-src="https://www.youtube.com/embed/oC8zxGMloFI?autoplay=0&mute=1&loop=1&playlist=oC8zxGMloFI&controls=1" frameborder="0" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen title="Prévia do canal Fadoco Gameplay no YouTube" loading="lazy"></iframe>
+            <noscript><a href="https://www.youtube.com/channel/UC2Stl2EtlKYqtWnsKOhL3kA" target="_blank" rel="noopener noreferrer">Abrir canal Fadoco Gameplay no YouTube</a></noscript>
         </div>
         <a href="https://www.youtube.com/channel/UC2Stl2EtlKYqtWnsKOhL3kA" target="_blank" rel="noopener noreferrer" class="btn-visitar" data-tooltip="Ir para o Canal">Inscrever-se</a>
     </div>
@@ -172,6 +174,7 @@
     <script src="js/script-favoritos.js" defer></script>
     <script src="js/script-transição.js" defer></script>
     <script src="js/script.js" defer></script>
+    <script src="js/app-shell.js" defer></script>
     <script src="js/app-updater.js" defer></script>
 </body>
 </html>

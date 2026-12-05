@@ -13,11 +13,11 @@
     <meta property="og:image:height" content="630">
     <meta property="og:type" content="website">
     <meta name="theme-color" content="#8a2be2">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.youtube.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; media-src 'self' https:; font-src 'self' https://fonts.gstatic.com; frame-src https://www.youtube.com https://www.tiktok.com; connect-src 'self' https:;">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.youtube.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; media-src 'self' https:; font-src 'self'; frame-src https://www.youtube.com https://www.tiktok.com; connect-src 'self' https:;">
+    <script src="js/app-platform.js"></script>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/artes.css">
+    <link rel="stylesheet" href="css/app-shell.css">
     <noscript><link rel="stylesheet" href="css/no-js.css"></noscript>
 </head>
 <body>
@@ -26,7 +26,7 @@
         <div class="scanlines"></div>
         <div class="noise"></div>
         <video class="loading-video" autoplay loop muted playsinline preload="metadata">
-            <source src="img/personagem-carregamento.mp4" type="video/mp4">
+            <source data-src="img/personagem-carregamento.mp4" type="video/mp4">
         </video>
         <div class="loading-content">
             <p class="loading-text">Sintonizando com o universo</p>
@@ -35,7 +35,7 @@
     </div>
 
     <video class="background" autoplay loop muted playsinline preload="metadata">
-        <source src="img/Background.mp4" type="video/mp4">
+        <source data-src="img/Background.mp4" type="video/mp4">
     </video>
     <!-- Barra de Progresso de Leitura -->
     <div class="progress-container">
@@ -79,7 +79,7 @@
                 Aqui <strong>você</strong> vai ver um pouco desse meu universo megalomaníaco :)
             </p>
             <div class="artista-registro">
-                <a href="https://www.instagram.com/fluidpersona/" target="_blank" class="artista-link">
+                <a href="https://www.instagram.com/fluidpersona/" target="_blank" rel="noopener noreferrer" class="artista-link">
                     <div class="artista-avatar">
                         <img src="img/645775339_18163325734416806_3588454288708994256_n.jpg" alt="Fluidpersona">
                     </div>
@@ -98,7 +98,7 @@
         <div class="galeria-grid">
             
            <div class="arte-card reveal-section" onclick="ampliarImagem(this.querySelector('img, video'))">
-            <img src="img/1000351967.jpg" alt="Nome da Obra">
+            <img src="img/1000351967.jpg" alt="Fadoco em uma ilustração de corpo inteiro">
             <button class="expand-btn" onclick="event.stopPropagation(); ampliarImagem(this)" data-tooltip="Ampliar Arte">⛶</button>
             <div class="legenda-arte"> 
             <h4>Fadoco: Forma Guardião</h4>
@@ -110,7 +110,7 @@
 
             
            <div class="arte-card reveal-section" onclick="ampliarImagem(this.querySelector('img, video'))">
-            <img src="img/1000312743.png" alt="Nome da Obra">
+            <img src="img/1000312743.png" alt="Fadoco em uma ilustração de personagem">
             <button class="expand-btn" onclick="event.stopPropagation(); ampliarImagem(this)" data-tooltip="Ampliar Arte">⛶</button>
             <div class="legenda-arte"> 
             <h4>Fadoco Totem</h4>
@@ -121,7 +121,7 @@
 
             
            <div class="arte-card reveal-section" onclick="ampliarImagem(this.querySelector('img, video'))">
-            <img src="img/1000329522 (1).png" alt="Nome da Obra">
+            <img src="img/1000329522 (1).png" alt="Fadoco com sua armadura de totem">
             <button class="expand-btn" onclick="event.stopPropagation(); ampliarImagem(this)" data-tooltip="Ampliar Arte">⛶</button>
             <div class="legenda-arte"> 
             <h4>Fadoco Totem Armadura</h4>
@@ -132,7 +132,7 @@
 
             
            <div class="arte-card reveal-section" onclick="ampliarImagem(this.querySelector('img, video'))">
-            <img src="img/ChatGPT Image 9 de jan. de 2026, 11_24_10.png" alt="Nome da Obra">
+            <img src="img/ChatGPT Image 9 de jan. de 2026, 11_24_10.png" alt="Fadoco em uma arte no estilo de uma trend do TikTok">
             <button class="expand-btn" onclick="event.stopPropagation(); ampliarImagem(this)" data-tooltip="Ampliar Arte">⛶</button>
             <div class="legenda-arte"> 
             <h4>Fadoco Steam</h4>
@@ -144,7 +144,7 @@
 
     
     <div class="arte-card reveal-section" onclick="ampliarImagem(this.querySelector('img, video'))">
-        <video src="img/animacao-fadoco-web.mp4" loop muted autoplay playsinline preload="metadata"></video>
+        <video src="img/animacao-fadoco-web.mp4" loop muted playsinline controls preload="none"></video>
         <button class="expand-btn" onclick="event.stopPropagation(); ampliarImagem(this)" data-tooltip="Ampliar Animação">⛶</button>
         <div class="legenda-arte">
             <h4>Tentativa de animação</h4>
@@ -253,6 +253,7 @@
     <script src="js/script-favoritos.js" defer></script>
     <script src="js/script-transição.js" defer></script>
     <script src="js/script.js" defer></script>
+    <script src="js/app-shell.js" defer></script>
     <script src="js/app-updater.js" defer></script>
     
     <script>

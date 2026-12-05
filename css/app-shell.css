@@ -1,0 +1,620 @@
+.app-dashboard {
+    display: none;
+}
+
+body.settings-document {
+    min-height: 100vh;
+    background: #070a13;
+    color: #f4f7ff;
+}
+
+body.settings-document main#main-content {
+    width: min(100% - 32px, 52rem);
+    margin: 0 auto;
+    padding: 24px 0;
+    opacity: 1;
+    visibility: visible;
+}
+
+html.app-android {
+    font-size: 90%;
+    color-scheme: dark;
+    background: #070a13;
+}
+
+html.app-android[data-app-text-size='normal'] {
+    font-size: 100%;
+}
+
+html.app-android[data-app-text-size='large'] {
+    font-size: 112%;
+}
+
+html.app-android body {
+    min-height: 100vh;
+    padding: calc(76px + env(safe-area-inset-top, 0px)) 0 calc(96px + env(safe-area-inset-bottom, 0px));
+    background:
+        radial-gradient(ellipse at 50% -20%, rgba(0, 212, 255, 0.15), transparent 55%),
+        linear-gradient(180deg, #0b1020 0%, #070a13 58%, #0c0a18 100%);
+    color: #f4f7ff;
+}
+
+html.app-android .background,
+html.app-android body > header:not(.app-topbar),
+html.app-android #side-menu,
+html.app-android .progress-container,
+html.app-android .main-footer,
+html.app-android #back-to-top,
+html.app-android .hud-tooltip {
+    display: none !important;
+}
+
+html.app-android .hyperspace-overlay {
+    inset: 0;
+    width: auto;
+    height: auto;
+    box-sizing: border-box;
+    padding: 24px;
+    transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+html.app-android .loading-content {
+    width: 100%;
+    max-width: 28rem;
+    box-sizing: border-box;
+}
+
+html.app-android .loading-text {
+    max-width: 100%;
+    margin: 0;
+    font-size: clamp(0.85rem, 4vw, 1.2rem);
+    letter-spacing: clamp(1px, 0.8vw, 4px);
+    line-height: 1.4;
+    overflow-wrap: break-word;
+}
+
+html.app-android main#main-content {
+    width: min(100% - 32px, 52rem);
+    min-height: calc(100vh - 164px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    margin: 0 auto;
+    padding: 0;
+    opacity: 1;
+    visibility: visible;
+}
+
+html.app-android main#main-content.app-dashboard-active > :not(.app-dashboard) {
+    display: none !important;
+}
+
+html.app-android .app-dashboard {
+    display: block;
+    padding: 10px 0 24px;
+}
+
+html.app-android .app-dashboard-welcome {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+    padding: 18px 16px;
+    border: 1px solid rgba(0, 212, 255, 0.25);
+    border-radius: 24px;
+    background: linear-gradient(135deg, rgba(17, 34, 57, 0.92), rgba(22, 16, 43, 0.92));
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.24);
+    text-align: center;
+}
+
+html.app-android .app-dashboard-logo {
+    width: 124px;
+    height: 124px;
+    flex: 0 0 auto;
+    border: 3px solid rgba(0, 212, 255, 0.72);
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 30px rgba(0, 212, 255, 0.28);
+}
+
+html.app-android .app-dashboard-welcome > div {
+    width: min(100%, 34rem);
+}
+
+html.app-android .app-dashboard-eyebrow {
+    margin: 0 0 6px;
+    color: #7ce9ff;
+    font: 700 0.68rem 'Orbitron', sans-serif;
+    letter-spacing: 0.12em;
+}
+
+html.app-android .app-dashboard-welcome h1 {
+    margin: 0 0 8px;
+    color: #fff;
+    font: 700 clamp(1.35rem, 5vw, 1.8rem) 'Orbitron', sans-serif;
+    line-height: 1.25;
+}
+
+html.app-android .app-dashboard-welcome p:last-child {
+    margin: 0;
+    color: #b7c8df;
+    line-height: 1.5;
+}
+
+html.app-android .app-dashboard-heading {
+    margin: 0 0 12px;
+    color: #edf9ff;
+    font: 700 1rem 'Orbitron', sans-serif;
+}
+
+html.app-android .app-dashboard-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+html.app-android .app-destination-card {
+    display: grid;
+    min-width: 0;
+    min-height: 80px;
+    grid-template-columns: 42px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 14px;
+    row-gap: 5px;
+    padding: 14px 16px;
+    border: 1px solid rgba(128, 162, 202, 0.2);
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(19, 30, 50, 0.94), rgba(16, 16, 35, 0.94));
+    color: #f7f8ff;
+    text-decoration: none;
+    transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+
+html.app-android .app-destination-card:hover {
+    border-color: rgba(0, 212, 255, 0.75);
+    background-color: rgba(0, 212, 255, 0.08);
+}
+
+html.app-android .app-destination-card:active {
+    transform: scale(0.98);
+}
+
+html.app-android .app-destination-icon {
+    display: grid;
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border-radius: 12px;
+    background: rgba(0, 212, 255, 0.1);
+    color: #71e9ff;
+    font-size: 1.3rem;
+}
+
+html.app-android .app-destination-title {
+    grid-column: 2;
+    align-self: end;
+    font-size: 1.08rem;
+    font-weight: 700;
+}
+
+html.app-android .app-destination-description {
+    grid-column: 2;
+    align-self: start;
+    color: #aab8cf;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+html.app-android .app-topbar {
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    right: 0;
+    left: 0;
+    display: flex;
+    min-height: calc(66px + env(safe-area-inset-top, 0px));
+    align-items: center;
+    padding: calc(8px + env(safe-area-inset-top, 0px)) 20px 8px;
+    border-bottom: 1px solid rgba(134, 174, 221, 0.12);
+    background: rgba(7, 10, 19, 0.92);
+    backdrop-filter: blur(18px);
+}
+
+html.app-android .app-topbar-brand {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 12px;
+    color: inherit;
+    text-decoration: none;
+}
+
+html.app-android .app-topbar-brand--home {
+    width: 100%;
+    justify-content: center;
+}
+
+html.app-android .app-topbar-home-title {
+    color: #f4f7ff;
+    font: 700 0.9rem 'Orbitron', sans-serif;
+    letter-spacing: 0.12em;
+    text-align: center;
+}
+
+html.app-android .app-topbar-icon {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid rgba(0, 212, 255, 0.32);
+    border-radius: 14px;
+    background: rgba(0, 212, 255, 0.08);
+    color: #74eaff;
+    font-size: 1.35rem;
+}
+
+html.app-android .app-topbar-copy {
+    display: grid;
+    gap: 3px;
+}
+
+html.app-android .app-topbar-name {
+    color: #f4f7ff;
+    font: 700 0.78rem 'Orbitron', sans-serif;
+    letter-spacing: 0.08em;
+}
+
+html.app-android .app-topbar-page {
+    color: #9eacc2;
+    font-size: 0.78rem;
+}
+
+html.app-android .app-bottom-nav {
+    position: fixed;
+    z-index: 1000;
+    right: 0;
+    bottom: 0;
+    left: 50%;
+    display: grid;
+    width: min(100%, 430px);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: minmax(56px, auto);
+    gap: 4px;
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid rgba(134, 174, 221, 0.14);
+    background: rgba(7, 10, 19, 0.96);
+    backdrop-filter: blur(18px);
+    transform: translateX(-50%);
+}
+
+html.app-android .app-nav-item {
+    display: flex;
+    min-width: 0;
+    min-height: 56px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 5px;
+    border: 0;
+    border-radius: 14px;
+    background: transparent;
+    color: #96a4ba;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+html.app-android .app-nav-item[aria-current='page'],
+html.app-android .app-nav-item:focus-visible,
+html.app-android .app-nav-item:hover {
+    background: rgba(0, 212, 255, 0.09);
+    color: #79eaff;
+}
+
+html.app-android .app-nav-icon {
+    font-size: 1.3rem;
+    line-height: 1;
+}
+
+html.app-android .app-nav-label {
+    width: 100%;
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1.1;
+    text-align: center;
+    text-wrap: balance;
+}
+
+html.app-android .video-preview-container {
+    position: relative;
+}
+
+html.app-android iframe[data-app-embed-state='idle'] {
+    visibility: hidden;
+}
+
+html.app-android .app-media-load {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    display: grid;
+    width: 100%;
+    min-height: 48px;
+    place-items: center;
+    padding: 14px;
+    border: 1px solid rgba(0, 212, 255, 0.43);
+    border-radius: 12px;
+    background: rgba(8, 15, 29, 0.94);
+    color: #e9fbff;
+    font: 700 0.9rem 'Roboto', sans-serif;
+    cursor: pointer;
+}
+
+html.app-android .app-settings-select {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 12px;
+    border: 1px solid rgba(0, 212, 255, 0.35);
+    border-radius: 12px;
+    background: #101725;
+    color: #f4f7ff;
+    font: inherit;
+}
+
+html.app-android .app-settings-checkbox {
+    display: flex;
+    min-height: 48px;
+    align-items: center;
+    gap: 12px;
+    color: #f4f7ff;
+    line-height: 1.4;
+}
+
+html.app-android .app-settings-checkbox input {
+    width: 22px;
+    height: 22px;
+    flex: 0 0 auto;
+    accent-color: #00d4ff;
+}
+
+html.app-android .app-update-dialog {
+    width: min(92vw, 34rem);
+    max-height: min(84vh, 46rem);
+    margin: auto;
+    padding: 22px;
+    overflow: auto;
+    border: 1px solid rgba(0, 212, 255, 0.42);
+    border-radius: 22px;
+    background: #101725;
+    color: #f4f7ff;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55), 0 0 32px rgba(0, 212, 255, 0.1);
+}
+
+html.app-android .app-update-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.76);
+    backdrop-filter: blur(6px);
+}
+
+html.app-android .app-settings-page {
+    padding: 10px 0 24px;
+}
+
+html.app-android .app-settings-page h1 {
+    margin: 0 0 8px;
+    color: #80eaff;
+    font: 700 clamp(1.35rem, 5vw, 1.8rem) 'Orbitron', sans-serif;
+}
+
+html.app-android .app-settings-intro,
+html.app-android .app-settings-fallback {
+    margin: 0 0 22px;
+    color: #b7c8df;
+    line-height: 1.55;
+}
+
+html.app-android .app-settings-content {
+    display: grid;
+    gap: 12px;
+}
+
+html.app-android .app-settings-section {
+    display: grid;
+    gap: 10px;
+    padding: 16px;
+    border: 1px solid rgba(128, 162, 202, 0.17);
+    border-radius: 16px;
+    background: rgba(5, 10, 20, 0.48);
+}
+
+html.app-android .app-settings-section h2,
+html.app-android .app-settings-section h3 {
+    margin: 0;
+    color: #f4f7ff;
+    font-size: 0.98rem;
+}
+
+html.app-android .app-settings-section h2 {
+    font-family: 'Orbitron', sans-serif;
+}
+
+html.app-android .app-settings-section p {
+    margin: 0;
+    color: #aab8cf;
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+html.app-android .app-settings-action {
+    display: flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 14px;
+    border: 1px solid rgba(0, 212, 255, 0.43);
+    border-radius: 12px;
+    background: rgba(0, 212, 255, 0.11);
+    color: #e9fbff;
+    font: 700 0.9rem 'Roboto', sans-serif;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+html.app-android .app-settings-action:hover {
+    border-color: #00d4ff;
+}
+
+html.app-android .app-update-dialog {
+    width: min(92vw, 34rem);
+    max-height: min(84vh, 46rem);
+    padding: 22px;
+}
+
+html.app-android .app-update-dialog--available {
+    width: min(94vw, 42rem);
+    max-height: min(90vh, 52rem);
+    min-height: min(68vh, 34rem);
+    padding: clamp(24px, 6vw, 48px);
+    border-width: 2px;
+    border-radius: 24px;
+    text-align: center;
+}
+
+html.app-android .app-update-dialog h2 {
+    margin: 0 0 12px;
+    color: #80eaff;
+    font: 700 1.15rem 'Orbitron', sans-serif;
+    line-height: 1.2;
+}
+
+html.app-android .app-update-version {
+    margin: 0 0 8px;
+    color: #d7ccff;
+    font-weight: 700;
+}
+
+html.app-android .app-update-notes,
+html.app-android .app-update-message {
+    margin: 0 0 16px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+html.app-android .app-update-message {
+    color: #b8eaff;
+}
+
+html.app-android .app-update-progress {
+    display: block;
+    width: 100%;
+    height: 10px;
+    margin: 0 0 12px;
+    accent-color: #00d4ff;
+}
+
+html.app-android .app-update-progress[hidden] {
+    display: none;
+}
+
+html.app-android .app-update-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+html.app-android .app-update-actions button {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    border: 1px solid #00d4ff;
+    border-radius: 12px;
+    background: #075d75;
+    color: #fff;
+    font: 700 0.95rem 'Roboto', sans-serif;
+    cursor: pointer;
+}
+
+html.app-android .app-update-dialog--available h2 {
+    margin-bottom: 18px;
+    font-size: clamp(1.7rem, 5vw, 2.5rem);
+}
+
+html.app-android .app-update-dialog--available .app-update-version {
+    font-size: 1.15rem;
+}
+
+html.app-android .app-update-dialog--available .app-update-notes,
+html.app-android .app-update-dialog--available .app-update-message {
+    font-size: clamp(1rem, 3vw, 1.25rem);
+}
+
+html.app-android .app-update-dialog--available .app-update-actions button {
+    min-height: 56px;
+    padding: 14px 18px;
+    font-size: 1rem;
+}
+
+html.app-android .app-update-actions .app-update-dismiss {
+    border-color: rgba(157, 181, 212, 0.24);
+    background: transparent;
+}
+
+html.app-android .app-update-actions button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+html.app-android .app-update-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+html.app-android :is(a, button, input, select, textarea):focus-visible {
+    outline: 3px solid #00d4ff;
+    outline-offset: 3px;
+}
+
+@media (max-width: 380px) {
+    html.app-android .app-dashboard-welcome {
+        gap: 10px;
+        padding: 16px 14px;
+    }
+
+    html.app-android .app-dashboard-logo {
+        width: 112px;
+        height: 112px;
+    }
+
+    html.app-android .app-destination-card {
+        min-height: 76px;
+        padding: 12px 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.app-android *,
+    html.app-android *::before,
+    html.app-android *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+html.app-android[data-app-reduced-motion='true'] *,
+html.app-android[data-app-reduced-motion='true'] *::before,
+html.app-android[data-app-reduced-motion='true'] *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+}

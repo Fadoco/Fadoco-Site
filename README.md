@@ -3,7 +3,7 @@
 ## Acesse
 
 - [Abrir o site](https://fadoco.github.io/Fadoco-Site/)
-- [Baixar o app para Android](https://fadoco.github.io/Fadoco-Site/updates/Fadoco-Star-Hub.apk?v=2)
+- [Baixar o app para Android](https://fadoco.github.io/Fadoco-Site/updates/Fadoco-Star-Hub.apk?v=3)
 
 ## Sobre o site
 

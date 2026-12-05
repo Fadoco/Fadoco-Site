@@ -44,7 +44,7 @@ jobs:
             changed_files="$(git diff --name-only "$BEFORE_SHA" "$CURRENT_SHA")"
           fi
 
-          if grep -Eq '(^[^/]+\.html$|^(css|js|img|pagina-gostos|light novel|android|scripts)/|^package(-lock)?\.json$|^capacitor\.config\.json$|^\.github/workflows/publish-pages\.yml$)' <<< "$changed_files"; then
+          if grep -Eq '(^[^/]+\.html$|^(css|fonts|js|img|pagina-gostos|light novel|android|scripts)/|^package(-lock)?\.json$|^capacitor\.config\.json$|^\.github/workflows/publish-pages\.yml$)' <<< "$changed_files"; then
             echo "publish=true" >> "$GITHUB_OUTPUT"
           else
             echo "publish=false" >> "$GITHUB_OUTPUT"
