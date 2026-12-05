@@ -22,6 +22,14 @@ html.app-android {
     background: #070a13;
 }
 
+html.app-android[data-app-text-size='tiny'] {
+    font-size: 70%;
+}
+
+html.app-android[data-app-text-size='smaller'] {
+    font-size: 80%;
+}
+
 html.app-android[data-app-text-size='normal'] {
     font-size: 100%;
 }
@@ -539,6 +547,51 @@ html.app-android[data-app-contrast='high'] :is(p, .app-destination-description, 
 
 html.app-android[data-app-contrast='high'] :is(.app-topbar, .app-bottom-nav, .app-network-status) {
     border-color: #ffffff;
+}
+
+html.app-android[data-app-layout='compact'] main#main-content {
+    width: min(100% - 16px, 52rem);
+}
+
+html.app-android[data-app-layout='compact'] :is(.app-settings-section, .app-dashboard-welcome, .container-lore, .historia-personagem, .arte-card, .gostos-card) {
+    padding: 12px;
+}
+
+html.app-android[data-app-layout='compact'] :is(.app-dashboard-logo, .card-img-container, .arte-card img, .arte-card video, .container-lore img, .historia-personagem img) {
+    max-width: 78%;
+    margin-inline: auto;
+}
+
+html.app-android[data-app-layout='compact'] :is(.app-destination-card, .gostos-card) {
+    border-radius: 12px;
+}
+
+html.app-android[data-app-layout='compact'] .app-destination-card {
+    min-height: 68px;
+    grid-template-columns: 36px minmax(0, 1fr);
+    padding: 10px 12px;
+}
+
+html.app-android[data-app-layout='compact'] .app-destination-icon {
+    width: 36px;
+    height: 36px;
+}
+
+html.app-android .historia-personagem.reveal-section,
+html.app-android .historia-personagem.reveal-section.revealed {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+}
+
+html.app-android .historia-personagem .scroll-vazio {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
 }
 
 html.app-android .app-update-dialog {

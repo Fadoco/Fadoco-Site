@@ -15,7 +15,10 @@
     };
 
     const textSize = readSetting('starhub-setting-text-size');
-    root.dataset.appTextSize = ['small', 'normal', 'large'].includes(textSize) ? textSize : 'small';
+    root.dataset.appTextSize = ['tiny', 'smaller', 'small', 'normal', 'large'].includes(textSize) ? textSize : 'small';
+
+    const layoutMode = readSetting('starhub-setting-layout');
+    root.dataset.appLayout = ['compact', 'standard'].includes(layoutMode) ? layoutMode : 'standard';
 
     const motionMode = readSetting('starhub-setting-motion');
     const systemPrefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

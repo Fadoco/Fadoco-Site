@@ -109,6 +109,10 @@
     document.body.prepend(appBar);
     document.body.append(navigation);
 
+    document.querySelectorAll('.historia-personagem').forEach((card) => {
+        card.classList.add('revealed');
+    });
+
     const networkStatus = createElement('div', 'app-network-status');
     networkStatus.setAttribute('role', 'status');
     networkStatus.setAttribute('aria-live', 'polite');
@@ -141,6 +145,7 @@
         const motionControl = document.getElementById('app-motion-mode');
         const dataSaverControl = document.getElementById('app-data-saver');
         const contrastControl = document.getElementById('app-contrast-mode');
+        const layoutControl = document.getElementById('app-layout-mode');
         const exportButton = document.getElementById('app-export-backup');
         const importInput = document.getElementById('app-import-backup');
         const backupStatus = document.getElementById('app-backup-status');
@@ -160,9 +165,18 @@
         if (textSizeControl) {
             textSizeControl.value = document.documentElement.dataset.appTextSize || 'small';
             textSizeControl.addEventListener('change', () => {
-                if (!['small', 'normal', 'large'].includes(textSizeControl.value)) return;
+                if (!['tiny', 'smaller', 'small', 'normal', 'large'].includes(textSizeControl.value)) return;
                 document.documentElement.dataset.appTextSize = textSizeControl.value;
                 saveSetting('starhub-setting-text-size', textSizeControl.value);
+            });
+        }
+
+        if (layoutControl) {
+            layoutControl.value = document.documentElement.dataset.appLayout || 'standard';
+            layoutControl.addEventListener('change', () => {
+                if (!['standard', 'compact'].includes(layoutControl.value)) return;
+                document.documentElement.dataset.appLayout = layoutControl.value;
+                saveSetting('starhub-setting-layout', layoutControl.value);
             });
         }
 
