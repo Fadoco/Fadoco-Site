@@ -24,4 +24,7 @@
 
     const dataSaver = readSetting('starhub-setting-data-saver');
     root.dataset.appDataSaver = dataSaver === null ? 'true' : String(dataSaver === 'true');
+
+    const contrastMode = readSetting('starhub-setting-contrast');
+    root.dataset.appContrast = ['high', 'standard'].includes(contrastMode) ? contrastMode : 'standard';
 })();

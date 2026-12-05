@@ -17,14 +17,27 @@
         loadButton.className = 'app-media-load';
         loadButton.type = 'button';
         loadButton.textContent = 'Carregar vídeo externo';
+        const mediaStatus = document.createElement('p');
+        mediaStatus.className = 'app-media-status';
+        mediaStatus.setAttribute('role', 'status');
+        mediaStatus.setAttribute('aria-live', 'polite');
+        container.appendChild(mediaStatus);
         loadButton.addEventListener('click', () => {
+            if (!navigator.onLine) {
+                mediaStatus.textContent = 'Sem conexão. Conecte-se à internet e tente novamente.';
+                return;
+            }
             const source = new URL(frame.dataset.src, window.location.href);
             source.searchParams.set('autoplay', '0');
             source.searchParams.set('controls', '1');
             frame.dataset.appEmbedState = 'loading';
+            mediaStatus.textContent = 'Carregando vídeo externo…';
             frame.src = source.toString();
             frame.removeAttribute('data-src');
             frame.setAttribute('title', frame.title || 'Vídeo externo');
+            frame.addEventListener('load', () => {
+                mediaStatus.textContent = 'Vídeo externo carregado. As legendas dependem do conteúdo do YouTube.';
+            }, { once: true });
             loadButton.remove();
         });
         container.appendChild(loadButton);
@@ -96,6 +109,24 @@
     document.body.prepend(appBar);
     document.body.append(navigation);
 
+    const networkStatus = createElement('div', 'app-network-status');
+    networkStatus.setAttribute('role', 'status');
+    networkStatus.setAttribute('aria-live', 'polite');
+    networkStatus.hidden = true;
+    document.body.append(networkStatus);
+
+    const updateNetworkStatus = () => {
+        if (navigator.onLine) {
+            networkStatus.hidden = true;
+            return;
+        }
+        networkStatus.hidden = false;
+        networkStatus.textContent = 'Sem internet: Lore, capítulos e recursos locais continuam disponíveis. YouTube, redes sociais e atualizações podem não carregar.';
+    };
+    window.addEventListener('online', updateNetworkStatus);
+    window.addEventListener('offline', updateNetworkStatus);
+    updateNetworkStatus();
+
     const main = document.querySelector('main');
     if (main && main.querySelector('.app-dashboard')) {
         main.classList.add('app-dashboard-active');
@@ -109,6 +140,10 @@
         const textSizeControl = document.getElementById('app-text-size');
         const motionControl = document.getElementById('app-motion-mode');
         const dataSaverControl = document.getElementById('app-data-saver');
+        const contrastControl = document.getElementById('app-contrast-mode');
+        const exportButton = document.getElementById('app-export-backup');
+        const importInput = document.getElementById('app-import-backup');
+        const backupStatus = document.getElementById('app-backup-status');
         if (settingsContent) settingsContent.hidden = false;
         if (settingsFallback) settingsFallback.hidden = true;
 
@@ -150,6 +185,82 @@
             dataSaverControl.addEventListener('change', () => {
                 document.documentElement.dataset.appDataSaver = String(dataSaverControl.checked);
                 saveSetting('starhub-setting-data-saver', String(dataSaverControl.checked));
+            });
+        }
+
+        if (contrastControl) {
+            contrastControl.value = document.documentElement.dataset.appContrast || 'standard';
+            contrastControl.addEventListener('change', () => {
+                if (!['standard', 'high'].includes(contrastControl.value)) return;
+                document.documentElement.dataset.appContrast = contrastControl.value;
+                saveSetting('starhub-setting-contrast', contrastControl.value);
+            });
+        }
+
+        const knownChapterIds = async () => {
+            try {
+                const response = await fetch('light novel/capitulos/lista_capitulos.json');
+                if (!response.ok) throw new Error('Lista de capítulos indisponível.');
+                const data = await response.json();
+                return Array.isArray(data.capitulos)
+                    ? data.capitulos.map((chapter) => String(chapter.id))
+                    : [];
+            } catch (error) {
+                console.warn('Não foi possível carregar IDs conhecidos dos capítulos.', error);
+                return ['0', '1', '2'];
+            }
+        };
+
+        const setBackupStatus = (message, isError = false) => {
+            if (!backupStatus) return;
+            backupStatus.textContent = message;
+            backupStatus.dataset.state = isError ? 'error' : 'success';
+        };
+
+        if (exportButton) {
+            exportButton.addEventListener('click', async () => {
+                try {
+                    const ids = await knownChapterIds();
+                    const backup = window.StarHubBackup.collectBackup(ids);
+                    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json;charset=utf-8' });
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = 'star-hub-backup.json';
+                    document.body.appendChild(link);
+                    link.click();
+                    link.remove();
+                    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+                    setBackupStatus('Exportação concluída. O arquivo foi criado neste dispositivo.');
+                } catch (error) {
+                    setBackupStatus(error instanceof Error ? error.message : 'Não foi possível exportar os dados.', true);
+                }
+            });
+        }
+
+        if (importInput) {
+            importInput.addEventListener('change', async () => {
+                const file = importInput.files && importInput.files[0];
+                if (!file) return;
+                try {
+                    if (file.size > window.StarHubBackup.MAX_FILE_SIZE) {
+                        throw new Error('O arquivo excede o tamanho máximo permitido de 2 MB.');
+                    }
+                    const text = await file.text();
+                    const ids = await knownChapterIds();
+                    const backup = window.StarHubBackup.validateBackup(text, ids);
+                    if (!window.confirm('Importar este arquivo mesclará os favoritos e o progresso encontrados. Os dados atuais não serão apagados. Deseja continuar?')) {
+                        setBackupStatus('Importação cancelada. Nenhum dado foi alterado.');
+                        return;
+                    }
+                    window.StarHubBackup.mergeBackup(backup);
+                    setBackupStatus('Importação concluída. Favoritos duplicados foram evitados.');
+                    window.dispatchEvent(new Event('starhub:backup-imported'));
+                } catch (error) {
+                    setBackupStatus(error instanceof Error ? error.message : 'Não foi possível importar o arquivo.', true);
+                } finally {
+                    importInput.value = '';
+                }
             });
         }
 

@@ -169,6 +169,13 @@
     outline-offset: 3px;
 }
 
+.media-accessibility-note {
+    margin: 8px 0 0;
+    color: #b8c7dc;
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
 .visually-hidden {
     position: absolute;
     width: 1px;

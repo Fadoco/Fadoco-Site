@@ -352,6 +352,14 @@ html.app-android .app-media-load {
     cursor: pointer;
 }
 
+html.app-android .app-media-status,
+html.app-android .media-accessibility-note {
+    margin: 8px 0 0;
+    color: #dce8f7;
+    font-size: 0.78rem;
+    line-height: 1.45;
+}
+
 html.app-android .app-settings-select {
     width: 100%;
     min-height: 48px;
@@ -464,6 +472,73 @@ html.app-android .app-settings-action {
 
 html.app-android .app-settings-action:hover {
     border-color: #00d4ff;
+}
+
+html.app-android .app-settings-file {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+}
+
+html.app-android .app-settings-file-label {
+    width: auto;
+}
+
+html.app-android .app-settings-status {
+    min-height: 1.5em;
+}
+
+html.app-android .app-settings-status[data-state='error'] {
+    color: #ffd0d0;
+}
+
+html.app-android .app-settings-status[data-state='success'] {
+    color: #bff5d5;
+}
+
+html.app-android .app-network-status {
+    position: fixed;
+    z-index: 999;
+    top: calc(70px + env(safe-area-inset-top, 0px));
+    right: 12px;
+    left: 12px;
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 8px 10px;
+    border: 1px solid #e9bd73;
+    border-radius: 10px;
+    background: #2a210d;
+    color: #fff3cf;
+    font-size: 0.78rem;
+    line-height: 1.35;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+html.app-android[data-app-contrast='high'] {
+    --app-text-primary: #ffffff;
+    --app-text-secondary: #dce8f7;
+}
+
+html.app-android[data-app-contrast='high'] body,
+html.app-android[data-app-contrast='high'] .app-settings-section,
+html.app-android[data-app-contrast='high'] .app-update-dialog {
+    background: #000;
+}
+
+html.app-android[data-app-contrast='high'] :is(.app-destination-card, .app-settings-section, .app-update-dialog, .app-settings-select, .app-settings-action) {
+    border: 2px solid #ffffff;
+}
+
+html.app-android[data-app-contrast='high'] :is(p, .app-destination-description, .app-settings-intro, .app-settings-fallback, .app-settings-section p) {
+    color: #ffffff;
+}
+
+html.app-android[data-app-contrast='high'] :is(.app-topbar, .app-bottom-nav, .app-network-status) {
+    border-color: #ffffff;
 }
 
 html.app-android .app-update-dialog {

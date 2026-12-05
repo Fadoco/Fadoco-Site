@@ -34,11 +34,26 @@
                         <option value="reduced">Reduzir animações</option>
                     </select>
 
+                    <label for="app-contrast-mode">Contraste</label>
+                    <select class="app-settings-select" id="app-contrast-mode">
+                        <option value="standard">Padrão</option>
+                        <option value="high">Contraste elevado</option>
+                    </select>
+
                     <label class="app-settings-checkbox" for="app-data-saver">
                         <input id="app-data-saver" type="checkbox">
                         Economizar dados e evitar pré-carregamentos
                     </label>
                     <p>Vídeos externos só carregam quando você tocar para abrir.</p>
+                </section>
+
+                <section class="app-settings-section" aria-labelledby="backup-title">
+                    <h2 id="backup-title">Favoritos e progresso de leitura</h2>
+                    <p>Exporte ou importe um arquivo JSON. A importação sempre mescla os dados e nunca substitui automaticamente o que já está salvo.</p>
+                    <button class="app-settings-action" id="app-export-backup" type="button">Exportar dados</button>
+                    <label class="app-settings-action app-settings-file-label" for="app-import-backup">Importar dados</label>
+                    <input class="app-settings-file" id="app-import-backup" type="file" accept=".json,application/json">
+                    <p id="app-backup-status" class="app-settings-status" role="status" aria-live="polite"></p>
                 </section>
 
                 <section class="app-settings-section" aria-labelledby="updates-title">
@@ -60,6 +75,7 @@
             </p>
         </section>
     </main>
+    <script src="js/starhub-backup.js" defer></script>
     <script src="js/app-shell.js" defer></script>
     <script src="js/app-updater.js" defer></script>
 </body>
