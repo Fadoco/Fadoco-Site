@@ -20,6 +20,16 @@
     const layoutMode = readSetting('starhub-setting-layout');
     root.dataset.appLayout = ['compact', 'standard'].includes(layoutMode) ? layoutMode : 'standard';
 
+    const readingSpacing = readSetting('starhub-setting-reading-spacing');
+    root.dataset.appReadingSpacing = ['compact', 'normal', 'relaxed'].includes(readingSpacing)
+        ? readingSpacing
+        : 'normal';
+
+    const readingWidth = readSetting('starhub-setting-reading-width');
+    root.dataset.appReadingWidth = ['narrow', 'standard'].includes(readingWidth)
+        ? readingWidth
+        : 'standard';
+
     const motionMode = readSetting('starhub-setting-motion');
     const systemPrefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     root.dataset.appReducedMotion = String(motionMode === 'reduced' || systemPrefersReducedMotion);

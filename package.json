@@ -9,8 +9,10 @@
     "android:run": "npm run cap:sync && cap run android",
     "android:apk": "npm run cap:sync && node scripts/build-apk.cjs debug",
     "android:apk:release": "npm run cap:sync && node scripts/build-apk.cjs release",
+    "check:assets": "node scripts/check-assets.cjs",
     "test:android-updates": "node --test scripts/publish-android-update.test.cjs",
-    "test:data-backup": "node --test scripts/starhub-backup.test.cjs"
+    "test:data-backup": "node --test scripts/starhub-backup.test.cjs",
+    "test:asset-check": "node --test scripts/check-assets.test.cjs"
   },
   "dependencies": {
     "@capacitor/app": "^9.0.0",

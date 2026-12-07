@@ -132,8 +132,20 @@ window.renderFavorites = () => {
         const imgContainer = document.createElement('div');
         imgContainer.className = 'card-img-container';
         const img = document.createElement('img');
-        img.src = typeof fav.img === 'string' && fav.img.length > 0 ? fav.img : 'img/default.jpg';
+        img.src = typeof fav.img === 'string' && fav.img.length > 0 ? fav.img : 'img/logo-app.jpg';
         img.alt = typeof fav.title === 'string' ? fav.title : 'Item';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.width = 180;
+        img.height = 220;
+        img.addEventListener('error', () => {
+            if (img.dataset.optimizedFallback) return;
+            const optimizedSource = img.src.replace(/\.(?:png|jpe?g)(?=([?#]|$))/i, '.webp');
+            if (optimizedSource !== img.src) {
+                img.dataset.optimizedFallback = 'true';
+                img.src = optimizedSource;
+            }
+        });
         imgContainer.appendChild(img);
         card.appendChild(imgContainer);
 

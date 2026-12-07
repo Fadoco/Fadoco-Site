@@ -146,6 +146,8 @@
         const dataSaverControl = document.getElementById('app-data-saver');
         const contrastControl = document.getElementById('app-contrast-mode');
         const layoutControl = document.getElementById('app-layout-mode');
+        const readingSpacingControl = document.getElementById('app-reading-spacing');
+        const readingWidthControl = document.getElementById('app-reading-width');
         const exportButton = document.getElementById('app-export-backup');
         const importInput = document.getElementById('app-import-backup');
         const backupStatus = document.getElementById('app-backup-status');
@@ -177,6 +179,24 @@
                 if (!['standard', 'compact'].includes(layoutControl.value)) return;
                 document.documentElement.dataset.appLayout = layoutControl.value;
                 saveSetting('starhub-setting-layout', layoutControl.value);
+            });
+        }
+
+        if (readingSpacingControl) {
+            readingSpacingControl.value = document.documentElement.dataset.appReadingSpacing || 'normal';
+            readingSpacingControl.addEventListener('change', () => {
+                if (!['compact', 'normal', 'relaxed'].includes(readingSpacingControl.value)) return;
+                document.documentElement.dataset.appReadingSpacing = readingSpacingControl.value;
+                saveSetting('starhub-setting-reading-spacing', readingSpacingControl.value);
+            });
+        }
+
+        if (readingWidthControl) {
+            readingWidthControl.value = document.documentElement.dataset.appReadingWidth || 'standard';
+            readingWidthControl.addEventListener('change', () => {
+                if (!['narrow', 'standard'].includes(readingWidthControl.value)) return;
+                document.documentElement.dataset.appReadingWidth = readingWidthControl.value;
+                saveSetting('starhub-setting-reading-width', readingWidthControl.value);
             });
         }
 

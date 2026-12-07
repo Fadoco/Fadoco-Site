@@ -202,6 +202,28 @@ document.addEventListener('keydown', (event) => {
 });
 
 document.addEventListener('DOMContentLoaded', () => {
+    let revealCheckScheduled = false;
+    const revealVisibleSections = () => {
+        if (!document.body.classList.contains('site-loaded')) return;
+        document.querySelectorAll('.reveal-section:not(.revealed)').forEach((section) => {
+            const rect = section.getBoundingClientRect();
+            if (rect.bottom > 0 && rect.top < window.innerHeight) {
+                section.classList.add('revealed');
+                window.revealObserver?.unobserve(section);
+            }
+        });
+    };
+    const scheduleRevealCheck = () => {
+        if (revealCheckScheduled) return;
+        revealCheckScheduled = true;
+        window.requestAnimationFrame(() => {
+            revealCheckScheduled = false;
+            revealVisibleSections();
+        });
+    };
+    window.addEventListener('scroll', scheduleRevealCheck, { passive: true });
+    window.addEventListener('resize', scheduleRevealCheck);
+
     if (document.documentElement.classList.contains('app-android')) {
         const root = document.documentElement;
         const motionMode = root.dataset.appMotionMode || 'system';
@@ -250,18 +272,20 @@ document.addEventListener('DOMContentLoaded', () => {
             disableVideo(loadingVideo);
         }
 
-        window.revealObserver = new IntersectionObserver((entries) => {
-            if (!document.body.classList.contains('site-loaded')) return;
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('revealed');
-                    window.revealObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.15 });
+        window.revealObserver = typeof IntersectionObserver === 'function'
+            ? new IntersectionObserver((entries) => {
+                if (!document.body.classList.contains('site-loaded')) return;
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        window.revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { rootMargin: '0px 0px 160px 0px', threshold: 0 })
+            : null;
 
         document.querySelectorAll('.reveal-section').forEach((section) => {
-            window.revealObserver.observe(section);
+            if (window.revealObserver) window.revealObserver.observe(section);
         });
 
         const loadingDelay = prefersReducedMotion ? 0 : 1200;
@@ -269,13 +293,7 @@ document.addEventListener('DOMContentLoaded', () => {
             transitionOverlay?.classList.add('finished');
             window.setTimeout(() => {
                 document.body.classList.add('site-loaded');
-                document.querySelectorAll('.reveal-section').forEach((section) => {
-                    const rect = section.getBoundingClientRect();
-                    if (rect.top < window.innerHeight * 0.85) {
-                        section.classList.add('revealed');
-                        window.revealObserver.unobserve(section);
-                    }
-                });
+                revealVisibleSections();
             }, 100);
             window.setTimeout(() => disableVideo(loadingVideo), 600);
         }, loadingDelay);
@@ -400,15 +418,7 @@ document.addEventListener('DOMContentLoaded', () => {
             document.body.classList.add('site-loaded');
             // Verifica se a função existe antes de chamar para não travar o script
             if (typeof updateProgressBar === 'function') updateProgressBar(); 
-
-            // Força a revelação das seções que já estão visíveis no viewport assim que o loading acaba
-            document.querySelectorAll('.reveal-section').forEach(section => {
-                const rect = section.getBoundingClientRect();
-                if (rect.top < window.innerHeight * 0.85) { // 0.85 para alinhar com o threshold de 15%
-                    section.classList.add('revealed');
-                    if (window.revealObserver) window.revealObserver.unobserve(section);
-                }
-            });
+            revealVisibleSections();
         }, 100);
     };
 
@@ -419,17 +429,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }, loadingDelay);
 
     // --- 4. SISTEMA DE SCROLL REVEAL ---
-    window.revealObserver = new IntersectionObserver((entries) => {
-        if (!document.body.classList.contains('site-loaded')) return; // Impede a revelação antes do loading acabar
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('revealed');
-                window.revealObserver.unobserve(entry.target); // Para de observar após revelar
-            }
-        });
-    }, { threshold: 0.15 });
+    window.revealObserver = typeof IntersectionObserver === 'function'
+        ? new IntersectionObserver((entries) => {
+            if (!document.body.classList.contains('site-loaded')) return;
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    window.revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { rootMargin: '0px 0px 160px 0px', threshold: 0 })
+        : null;
 
-    document.querySelectorAll('.reveal-section').forEach(section => window.revealObserver.observe(section));
+    document.querySelectorAll('.reveal-section').forEach(section => {
+        if (window.revealObserver) window.revealObserver.observe(section);
+    });
 
     // --- 5. HUD DYNAMIC TOOLTIPS ---
     const tooltip = document.createElement('div');

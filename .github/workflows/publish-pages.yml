@@ -74,6 +74,9 @@ jobs:
       - name: Test Android update publishing
         run: npm run test:android-updates
 
+      - name: Test asset integrity checker
+        run: npm run test:asset-check
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
@@ -120,6 +123,9 @@ jobs:
       - name: Build web assets and synchronize Capacitor
         run: npm run cap:sync
 
+      - name: Check packaged local assets
+        run: npm run check:assets
+
       - name: Build signed Android release
         run: |
           cd android
@@ -140,6 +146,8 @@ jobs:
           done
 
       - name: Prepare and validate the update package
+        env:
+          ANDROID_UPDATE_NOTES: "Preferências de leitura ajustáveis, correção da Lore em telas pequenas e mídia otimizada."
         run: >-
           node scripts/publish-android-update.cjs
           android/app/build/outputs/apk/release/app-release.apk

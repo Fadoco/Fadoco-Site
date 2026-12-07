@@ -194,6 +194,8 @@ window.carregarPlaylistYouTube = async function(pageToken = '') {
             image.alt = titulo;
             image.loading = 'lazy';
             image.decoding = 'async';
+            image.width = 320;
+            image.height = 180;
             image.addEventListener('error', () => {
                 image.src = 'img/mp3.jpg';
             }, { once: true });
@@ -428,7 +430,7 @@ function renderizarCategoria(lista, gridId) {
         // SANITIZAR DADOS ANTES DE USAR
         const titulo = sanitizeHTML(item.titulo || 'Sem título');
         const descricao = sanitizeHTML(item.descricao || 'Sem descrição');
-        const imagem = (typeof item.imagem === 'string' && item.imagem.length > 0) ? item.imagem : 'img/default.jpg';
+        const imagem = (typeof item.imagem === 'string' && item.imagem.length > 0) ? item.imagem : 'img/logo-app.jpg';
         const validTags = sanitizeTags(item.tags);
         
         const isFavorited = Array.isArray(favorites) && favorites.some(f => f.title === item.titulo);
@@ -450,6 +452,10 @@ function renderizarCategoria(lista, gridId) {
         const img = document.createElement('img');
         img.src = imagem;
         img.alt = '';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.width = 180;
+        img.height = 220;
         imgContainer.appendChild(img);
         card.appendChild(imgContainer);
         
@@ -492,6 +498,10 @@ function renderizarCategoria(lista, gridId) {
             const favImg = document.createElement('img');
             favImg.src = item.favorito.imagem;
             favImg.className = 'mini-img';
+            favImg.loading = 'lazy';
+            favImg.decoding = 'async';
+            favImg.width = 80;
+            favImg.height = 80;
             favImg.onclick = (e) => { e.stopPropagation(); ampliarImagem(favImg); };
             favTag.appendChild(favImg);
             
@@ -613,7 +623,9 @@ const inicializarEventosGostos = () => {
                 const imageContainer = document.createElement('div');
                 imageContainer.className = 'card-img-container';
                 const image = document.createElement('img');
-                image.src = typeof randomItem.imagem === 'string' ? randomItem.imagem : 'img/default.jpg';
+                image.src = typeof randomItem.imagem === 'string' && randomItem.imagem.length > 0
+                    ? randomItem.imagem
+                    : 'img/logo-app.jpg';
                 image.alt = title.textContent;
                 imageContainer.appendChild(image);
                 const tagsList = document.createElement('div');
@@ -636,7 +648,10 @@ const inicializarEventosGostos = () => {
                     const favoriteText = document.createElement('span');
                     favoriteText.textContent = `Favorito: ${typeof randomItem.favorito.texto === 'string' ? randomItem.favorito.texto : ''}`;
                     const favoriteImage = document.createElement('img');
-                    favoriteImage.src = typeof randomItem.favorito.imagem === 'string' ? randomItem.favorito.imagem : 'img/default.jpg';
+                    favoriteImage.src = typeof randomItem.favorito.imagem === 'string'
+                        && randomItem.favorito.imagem.length > 0
+                        ? randomItem.favorito.imagem
+                        : 'img/logo-app.jpg';
                     favoriteImage.alt = `Imagem favorita de ${title.textContent}`;
                     favoriteImage.className = 'mini-img';
                     favoriteImage.addEventListener('click', (event) => {

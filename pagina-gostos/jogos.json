@@ -19,7 +19,7 @@
         {
             "titulo": "Undertale",
             "descricao": "RPG indie onde suas escolhas morais definem o destino dos monstros. Destaca-se por permitir terminar a aventura sem matar ninguém.",
-            "imagem": "img/798682.png",
+            "imagem": "img/798682.webp",
             "ano": 2015,
             "tags": ["RPG", "Indie", "Escolhas"],
             "favorito": {
@@ -78,7 +78,7 @@
         {
             "titulo": "Farlight 84",
             "descricao": "Um Battle Royale futurista e frenético com veículos armados, heróis com habilidades únicas e muita mobilidade no campo de batalha.",
-            "imagem": "img/Farlight 84.png",
+            "imagem": "img/Farlight 84.webp",
             "ano": 2023,
             "tags": ["Battle Royale", "FPS", "Sci-Fi"],
             "favorito": null
@@ -142,7 +142,7 @@
         {
             "titulo": "Celeste",
             "descricao": "Ajude Madeline a enfrentar seus demônios internos em sua jornada até o topo da Montanha Celeste neste jogo de plataforma super preciso.",
-            "imagem": "img/Celeste.png",
+            "imagem": "img/Celeste.webp",
             "ano": 2018,
             "tags": ["Plataforma", "Difícil", "Indie"],
             "favorito": null
@@ -590,7 +590,7 @@
         {
             "titulo": "Choo-Choo Charles",
             "descricao": "Um jogo de terror de sobrevivência em mundo aberto onde você é caçado por um trem-aranha demoníaco.",
-            "imagem": "img/Choo-Choo Charles.png",
+            "imagem": "img/Choo-Choo Charles.webp",
             "ano": 2022,
             "tags": ["Terror", "Sobrevivência", "Mundo Aberto"],
             "favorito": null
@@ -638,7 +638,7 @@
         {
             "titulo": "Blasphemous",
             "descricao": "Um metroidvania de ação e plataforma com uma atmosfera sombria e gótica, combate desafiador e um mundo rico em lore.",
-            "imagem": "img/Blasphemous.png",
+            "imagem": "img/Blasphemous.webp",
             "ano": 2019,
             "tags": ["Metroidvania", "Souls-like", "Plataforma"],
             "favorito": null
@@ -758,7 +758,7 @@
         {
             "titulo": "PEAK",
             "descricao": "Um jogo focado em superar limites e alcançar o topo através de desafios de plataforma ou quebra-cabeças intensos.",
-            "imagem": "img/PEAK.png",
+            "imagem": "img/PEAK.webp",
             "ano": 2022,
             "tags": ["Indie", "Desafio"],
             "favorito": null

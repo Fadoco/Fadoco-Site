@@ -268,8 +268,6 @@
 .gostos-card img {
     border-radius: 8px;
     transition: transform 0.35s ease;
-    decoding: async;
-    loading: lazy;
 }
 
 .gostos-card:hover img {
